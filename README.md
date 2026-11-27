@@ -1,26 +1,51 @@
-# Země koruny — Husitské války
+# Země koruny — Husitská tažení
 
-První hratelný prototyp mobilní 3D strategie. Smyšlená mise **Stráž nad brodem**, zasazená do jižních Čech kolem roku 1420. Nejde o rekonstrukci konkrétní bitvy. Grafika je zatím procedurální; nedosahuje detailů schváleného výtvarného konceptu.
+Mobilní 3D strategie ze skutečných husitských bitev. **Verze 0.2.0.**
 
-## Spuštění
+[Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
-Na GitHub Pages: nahraj obsah složky do kořene samostatného repozitáře. V Settings → Pages vyber Deploy from a branch → main → /(root). Potom otevři adresu stránky v Safari/Chrome.
+## Čtyři hratelné mise
 
-Lokálně: `python3 -m http.server 8080`, poté `http://localhost:8080`. Soubor `samostatna-hra.html` obsahuje vše v jednom souboru a na počítači jde otevřít i přímo. iOS Náhled souborů nemusí JavaScript spustit; pro mobil používej webovou adresu.
+| Mise | Datum | Hlavní herní cíl |
+| --- | --- | --- |
+| Sudoměř | 25. 3. 1420 | Obrana vozového tábora mezi rybníkem a podmáčeným dnem |
+| Vítkov | 14. 7. 1420 | Obrana dvou srubů a vyčkání na pomoc Pražanů |
+| Vyšehrad | 1. 11. 1420 | Obrana obléhací linie proti čelnímu a bočnímu útoku |
+| Malešov | 7. 6. 1424 | Obrana výšiny, protiútok a obsazení protějšího návrší |
+
+Každá mise začíná historickým úvodem. Kronika uvádí velitele, protivníka, zdroje a odlišuje doložené události od herní interpretace. Výhry se ukládají lokálně; všechny mise lze hrát bez odemykání.
 
 ## Ovládání
 
-- Oddíl vyber klepnutím nebo kartou dole.
-- Klepnutí na zem: přesun. Klepnutí na nepřítele: útok.
-- Tažení: posun kamery. Dva prsty, kolečko nebo +/−: přiblížení a oddálení.
-- Posily: 80 zásob, maximálně 7 živých vlastních oddílů.
-- Udrž stav vsi nad nulou a poraz všechny tři útoky.
-- Držení pozice, ústup, pauza, nápověda a opakování mise jsou v rozhraní.
+- Klepnutí na vlastní oddíl nebo kartu dole: výběr.
+- Klepnutí na zem: přesun. Na nepřítele: útok.
+- Tažení: posun kamery. Dva prsty nebo +/−: přiblížení a oddálení.
+- Držet pozici: obrana bez přesunu. Ústup: návrat k zálohám.
+- Zálohy: 80 zásob za oddíl; nejvýše sedm živých vlastních oddílů.
+- Ikona kroniky nahoře: historický úvod. Pauza zastaví průběh bitvy.
 
-## Ověření a omezení
+## Grafika a boj
 
-Automaticky ověřena logika menu, výběru a rozkazů, trasy přes most, držení pozice, pauzy, posil, vln, zásahů, restartu a vyhodnocení mise. Test používá skutečný Three.js s nahrazeným rendererem: nekontroluje vykreslení WebGL, skutečná dotyková gesta ani výkon fyzického iPhonu. Mobilní rozložení a výkon je nutné potvrdit na zařízení. Jednoduché vyhýbání překážkám, žádné stavění základny, zatím jedna mise.
+Vlastní 3D terén pro každou misi, průchozí bláto a neprůchozí voda, sruby a valy, vozy s koly a pavézami, průsvitné listí, procedurální povrchy, sluneční stíny, vlající praporce a kouř. Modely bojovníků mají oděv, boty, přilby či kápě, sudlice, štíty, kuše a píšťaly. Jízda má vlastní modely koní. Statické prostředí a části oddílů používají instancování.
 
-## Technika a licence
+Bláto a stoupání zpomalují pohyb. Obrana vlastního postavení a výšková výhoda zvyšují sílu obránců; sudličníci mají výhodu proti jízdě. Každá mise používá vlastní skladbu a směry útoků. Na Vítkově přicházejí řízené posily; u Malešova je pro vítězství nutné obsazení cíle.
 
-Statické HTML/CSS/JS, lokálně přibalený Three.js 0.170.0 (MIT, licence ve vendor/THREE-LICENSE.txt), vlastní procedurální modely a textury. Bez účtů, API klíčů a externích požadavků. Rekord se ukládá jen lokálně v prohlížeči.
+## Lokální spuštění
+
+```sh
+python3 -m http.server 8080
+```
+
+Potom otevři http://localhost:8080. Není třeba sestavení, účet ani API klíč. Pro iPhone používej webovou adresu v Safari. GitHub Pages: branch `main`, složka `/(root)`.
+
+## Historické podklady a omezení
+
+Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické, nikoliv geodetické rekonstrukce. Počty jednotek, časování, zásoby a cíle představují herní zpracování. Hra netvrdí, že přesně zachycuje rozmístění vojáků nebo vzhled každé stavby. Grafika ještě nedosahuje detailů původního realistického konceptu. Zatím bez budování základny, kampaně mimo husitské války nebo ukládání rozehrané mise.
+
+## Ověření
+
+Ověřeno vytvoření všech čtyř 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
+
+## Licence
+
+Three.js 0.170.0 je přibalen lokálně pod MIT licencí, viz `vendor/THREE-LICENSE.txt`. Modely, textury a textové shrnutí jsou vytvořené pro tento projekt; historické texty jsou vlastní parafráze uvedených podkladů.
