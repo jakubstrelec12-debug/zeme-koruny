@@ -1,6 +1,6 @@
 # Země koruny — Husitská tažení
 
-Mobilní 3D strategie ze skutečných husitských bitev. **Verze 0.2.0.**
+Mobilní 3D strategie ze skutečných husitských bitev. **Verze 0.3.0.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
@@ -24,6 +24,13 @@ Každá mise začíná historickým úvodem. Kronika uvádí velitele, protivní
 - Zálohy: 80 zásob za oddíl; nejvýše sedm živých vlastních oddílů.
 - Ikona kroniky nahoře: historický úvod. Pauza zastaví průběh bitvy.
 
+## Verze 0.3 — živé bojiště
+
+- Bojiště: hustší trsy trávy, keře, listí ve větru, členité břehy, naplavené dřevo, vyšlapaná půda, stany, bedny, sudy, pytle, dříví a ohniště. Sdílené detaily ve všech čtyřech misích.
+- Vojáci: animované údery a střelba, nabíjení, reakce na zásahy, chůze a koňský krok, přizpůsobení jednotlivých figur svahu. Padlé figury zůstávají na bojišti v omezeném poolu (nejvýše 48 za každou stranu).
+- Taktika: tlačítkem měnitelný šik, řada a kolona; skutečné rozestavení figur. Krytí za vozy, sruby a valy se počítá podle dráhy útoku. Zapření sudličníci čelí nájezdu, jízda získává sílu po rozjezdu a ztrácí ji v bahně. Morálka klesá po zásazích a ztrátách v okolí. Vlastní prchající oddíly se za frontou obnovují, nepřátelské opouštějí pole. Navigace obchází vozy, budovy a vodu.
+- Zvuk: původní procedurální vítr, kroky, bahno, kopyta, kuše, píšťaly, bojové údery, signály a okolní příroda. Zapnutí v kampani nebo v pauze; volba se pamatuje. České povely používají český hlas zařízení, je-li dostupný, jinak zazní signál. Pauza a opuštění bitvy zvuk ztlumí.
+
 ## Grafika a boj
 
 Vlastní 3D terén pro každou misi, průchozí bláto a neprůchozí voda, sruby a valy, vozy s koly a pavézami, průsvitné listí, procedurální povrchy, sluneční stíny, vlající praporce a kouř. Modely bojovníků mají oděv, boty, přilby či kápě, sudlice, štíty, kuše a píšťaly. Jízda má vlastní modely koní. Statické prostředí a části oddílů používají instancování.
@@ -44,7 +51,7 @@ Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické
 
 ## Ověření
 
-Ověřeno vytvoření všech čtyř 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
+Ověřeno vytvoření všech čtyř 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Testy navíc ověřují průchod kolem překážek, účinek krytí, formace, nájezd proti zapřeným sudličníkům, útěk a obnovení morálky a vyčištění padlých po restartu. Zvuk je ověřen offline vykreslením Web Audio včetně ztlumení, konečných vzorků a špiček bez ořezu. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
 
 ## Licence
 

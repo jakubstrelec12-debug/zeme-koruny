@@ -22,3 +22,8 @@ body.clear-view #objective,body.clear-view #commands,body.clear-view #minimap{di
  #commands{padding-top:10px;padding-bottom:calc(8px + var(--safe))}.command-head{gap:5px;margin-bottom:6px}.command-head>div{flex-basis:auto;min-width:0}.command-head b{font-size:11px}.command-head button{min-height:42px;font-size:9px;padding:5px}.command-head>div{flex:1 1 100%}.squad{height:49px;min-width:105px}#minimap{bottom:calc(170px + var(--safe));width:84px;height:61px;opacity:.76}
  #objective{top:69px;width:230px;padding:8px 11px;background:#17211bc9}#objective-label,#objective .progress{display:none}#objective #task{font-size:12px;margin:6px 0}#objective-name,#wave,#timer{font-size:8px}#view-tools{top:70px;gap:4px}#view-tools .square{width:40px;min-height:42px;height:42px}#toast{top:auto;bottom:calc(172px + var(--safe));max-width:70vw;font-size:10px}
 }
+/* Formation and morale stay inside the existing compact controls. */
+.squad.routing{border-color:#b96c4d;background:#563326cc}.squad.shaken small{color:#e5b780}.squad small{white-space:nowrap;font-variant-numeric:tabular-nums}.campaign-actions{flex-wrap:wrap;column-gap:10px}.campaign-actions>span{margin-left:auto}#formation{white-space:nowrap}.result-stats{flex-wrap:wrap;gap:16px}
+@media(max-height:540px) and (orientation:landscape){.command-head button{padding:5px 6px;font-size:9px}.command-head{gap:4px}.squad{min-width:105px}.squad small{font-size:7px}.campaign-actions .text-button{font-size:9px}}
+@media(orientation:portrait){.command-head button{font-size:8px;padding:5px 3px}.squad small{font-size:7px}.campaign-actions .text-button{font-size:10px}.campaign-actions>span{font-size:7px}}
+.squad>span:last-of-type{min-width:0}.squad small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
