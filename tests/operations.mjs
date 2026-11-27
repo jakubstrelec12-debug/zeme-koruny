@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createOperation,operations} from '../operations.js';
+import {enemyPlan} from '../commander.js';
+let op=createOperation({id:'sudomer'});assert.equal(op.tick(0,{}).phase.id,'prepare');assert.equal(op.tick(5,{enemies:0}),null);assert.equal(op.tick(12,{enemies:0}).phase.id,'scout');assert.equal(op.tick(21,{enemies:1,contact:false}),null,'scouting does not advance solely on a regular timer');assert.equal(op.tick(21,{enemies:1,contact:true}).phase.id,'assault');assert.equal(op.tick(40,{enemies:0}).phase.id,'flank');
+op=createOperation({id:'vozice'});op.tick(0,{});op.tick(46,{enemies:0,advanced:1});assert.equal(op.current.id,'gate');assert.equal(op.tick(999,{enemies:0,gateOpen:false}),null,'gate phase waits for actual breach');assert.equal(op.tick(1000,{enemies:0,gateOpen:true}).phase.id,'alarm');
+for(const id of ['sudomer','vitkov','vysehrad','malesov','vozice','kutnahora'])assert(operations[id]?.length>=4);
+const soldier=(type,x,z,enemy=true)=>({id:Math.floor(x*7+100),type,x,z,enemy,hp:100,morale:100,hold:false,escaped:false});
+const p=soldier('pike',0,0,false);p.hold=true;const archer=soldier('bow',-4,0,false),front=soldier('enemy',5,0),cross=soldier('crossbow',15,0);const context={units:[p,archer,front,cross],stats:{crossbow:{range:11},knight:{range:2.8},enemy:{range:2.4}},defenses:[],slow:()=>1,walkable:()=>true};
+assert.equal(enemyPlan(cross,context).kind,'move');assert(enemyPlan(cross,context).point[0]>front.x,'crossbowmen stay behind their infantry');
+const close=soldier('pike',13,0,false);context.units.push(close);assert(enemyPlan(cross,context).reason.includes('ustupují'),'close pressure makes shooters fall back');context.units.pop();
+const knight=soldier('knight',18,0);context.units.push(knight);assert.equal(enemyPlan(knight,context).kind,'flank','cavalry avoids the braced front');
+const covered={...cross,ineffective:3};context.defenses=[{x:2,z:0,length:8,angle:Math.PI/2,type:'wagon'}];assert(enemyPlan(covered,context).reason.includes('palebnou'),'ineffective fire changes firing line');
+console.log('PASS: situation-driven phases, actual gate dependency, six scenarios, screening, shooter fallback, cavalry flanks and fire-line changes.');

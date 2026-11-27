@@ -1,16 +1,18 @@
 # Země koruny — Husitská tažení
 
-Mobilní 3D strategie ze skutečných husitských bitev. **Verze 0.3.0.**
+Mobilní 3D strategie ze skutečných husitských bitev. **Verze 0.4.0.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
-## Čtyři hratelné mise
+## Šest hratelných misí
 
 | Mise | Datum | Hlavní herní cíl |
 | --- | --- | --- |
 | Sudoměř | 25. 3. 1420 | Obrana vozového tábora mezi rybníkem a podmáčeným dnem |
+| Mladá Vožice | 5. 4. 1420 | Prolomení plaňkové brány a obsazení dvou míst se zásobami |
 | Vítkov | 14. 7. 1420 | Obrana dvou srubů a vyčkání na pomoc Pražanů |
 | Vyšehrad | 1. 11. 1420 | Obrana obléhací linie proti čelnímu a bočnímu útoku |
+| Kutná Hora | 21.–22. 12. 1421 | Průlom z obklíčení a vyvedení nejméně tří oddílů |
 | Malešov | 7. 6. 1424 | Obrana výšiny, protiútok a obsazení protějšího návrší |
 
 Každá mise začíná historickým úvodem. Kronika uvádí velitele, protivníka, zdroje a odlišuje doložené události od herní interpretace. Výhry se ukládají lokálně; všechny mise lze hrát bez odemykání.
@@ -19,14 +21,24 @@ Každá mise začíná historickým úvodem. Kronika uvádí velitele, protivní
 
 - Klepnutí na vlastní oddíl nebo kartu dole: výběr.
 - Klepnutí na zem: přesun. Na nepřítele: útok.
+- Klepnutí na bránu v Mladé Vožici: útok na opevnění.
 - Tažení: posun kamery. Dva prsty nebo +/−: přiblížení a oddálení.
 - Držet pozici: obrana bez přesunu. Ústup: návrat k zálohám.
 - Zálohy: 80 zásob za oddíl; nejvýše sedm živých vlastních oddílů.
 - Ikona kroniky nahoře: historický úvod. Pauza zastaví průběh bitvy.
 
+## Verze 0.4 — tažení a manévry
+
+- Původní mise mají konkrétní fáze: přípravu, průzkum či první střet, tlak na obranu, obchvat a rozhodnutí. Postup mezi fázemi reaguje na kontakt, ztráty, stav obrany nebo splnění úkolu. Časové meze brání zablokování scénáře; nejde o přesné historické časování.
+- Protivník plánuje oddíly společně. Střelci se drží za pěchotou, pod blízkým tlakem ustupují a při neúčinné palbě hledají jiný úhel. Jízda hledá bok a oslabené střelce, zohledňuje zapřené sudličníky, bahno a průchodnost. Rozhodování se obnovuje s odstupem, ne každý snímek. Vzdálené jednotky postupují k cíli; výběr bojových cílů má omezený dohled.
+- Sudoměř má pojmenované vodní plochy a bahnité dno. Vítkov má neprůchodný strmý úsek, vinice a schematický přístup k Praze. U Vyšehradu jsou obléhací prostředky a různě ohrožené části linie. Malešov má pole a závěrečný protiútok.
+- Mladá Vožice vyžaduje skutečné prolomení brány (klepni na dřevěná vrata), potom obsazení obou míst se zásobami po osmi sekundách. Zničená brána přestane blokovat pohyb a krytí. Hrad není cílem.
+- Kutná Hora je zimní průlom: přiveď nejméně tři vlastní oddíly do cílové oblasti směrem ke Kolínu. Vítězství nevyžaduje zničení celého protivníkova vojska.
+- V pauze je deník průběhu bitvy. Seznam šesti misí se na mobilu posouvá. Opraveny i karty oddílů po restartu nebo přechodu mezi misemi se stejným počtem jednotek.
+
 ## Verze 0.3 — živé bojiště
 
-- Bojiště: hustší trsy trávy, keře, listí ve větru, členité břehy, naplavené dřevo, vyšlapaná půda, stany, bedny, sudy, pytle, dříví a ohniště. Sdílené detaily ve všech čtyřech misích.
+- Bojiště: hustší trsy trávy, keře, listí ve větru, členité břehy, naplavené dřevo, vyšlapaná půda, stany, bedny, sudy, pytle, dříví a ohniště. Sdílené detaily ve všech misích.
 - Vojáci: animované údery a střelba, nabíjení, reakce na zásahy, chůze a koňský krok, přizpůsobení jednotlivých figur svahu. Padlé figury zůstávají na bojišti v omezeném poolu (nejvýše 48 za každou stranu).
 - Taktika: tlačítkem měnitelný šik, řada a kolona; skutečné rozestavení figur. Krytí za vozy, sruby a valy se počítá podle dráhy útoku. Zapření sudličníci čelí nájezdu, jízda získává sílu po rozjezdu a ztrácí ji v bahně. Morálka klesá po zásazích a ztrátách v okolí. Vlastní prchající oddíly se za frontou obnovují, nepřátelské opouštějí pole. Navigace obchází vozy, budovy a vodu.
 - Zvuk: původní procedurální vítr, kroky, bahno, kopyta, kuše, píšťaly, bojové údery, signály a okolní příroda. Zapnutí v kampani nebo v pauze; volba se pamatuje. České povely používají český hlas zařízení, je-li dostupný, jinak zazní signál. Pauza a opuštění bitvy zvuk ztlumí.
@@ -51,7 +63,14 @@ Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické
 
 ## Ověření
 
-Ověřeno vytvoření všech čtyř 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Testy navíc ověřují průchod kolem překážek, účinek krytí, formace, nájezd proti zapřeným sudličníkům, útěk a obnovení morálky a vyčištění padlých po restartu. Zvuk je ověřen offline vykreslením Web Audio včetně ztlumení, konečných vzorků a špiček bez ořezu. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
+Ověřeno vytvoření všech šesti 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Testy navíc ověřují průchod kolem překážek, účinek krytí, formace, nájezd proti zapřeným sudličníkům, útěk a obnovení morálky a vyčištění padlých po restartu. Zvuk je ověřen offline vykreslením Web Audio včetně ztlumení, konečných vzorků a špiček bez ořezu. Nové kontroly pokrývají kontakt jako spouštěč fáze, bránu jako skutečnou podmínku postupu, AI druhého sledu a obchvatu, prolomení a změnu kolize brány, obsazení dvou míst a úspěšný průlom při přeživších nepřátelích. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
+
+Čisté testy herních pravidel:
+
+```sh
+node tests/tactics.mjs
+node tests/operations.mjs
+```
 
 ## Licence
 

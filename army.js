@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {formationSlots} from './tactics.js?v=0.3.0';
+import {formationSlots} from './tactics.js?v=0.4.0';
 export function createArmy(scene){
  const mat=(color,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness:metalness?.64:1,metalness});
  const M={red:mat('#75453c'),blue:mat('#555d61'),linen:mat('#b2a68c'),brown:mat('#62503d'),leather:mat('#3d352a'),skin:mat('#b6987b'),iron:mat('#888d87',.55),steel:mat('#6f7675',.62),dark:mat('#353a37'),wood:mat('#8e7756'),cream:mat('#d0c1a0'),horse:mat('#69503b'),horseDark:mat('#403831')};

@@ -4,7 +4,7 @@ Historický úvod je oddělen od rozkazu pro hráče. Každá mise uvádí podkl
 
 ## Sudoměř — 25. března 1420
 
-Doložené jádro: střetnutí husitské skupiny vedené Břeňkem ze Švihova, Valkounem z Adlaru a Janem Žižkou s královskou jízdou a strakonickými křížovníky v prostoru rybníků Markovec a Škaredý. Hra používá vodu a podmáčené dno jako terénní omezení. Umístění vozů a útoky ve třech vlnách jsou herní.
+Doložené jádro: střetnutí husitské skupiny vedené Břeňkem ze Švihova, Valkounem z Adlaru a Janem Žižkou s královskou jízdou a strakonickými křížovníky v prostoru rybníků Markovec a Škaredý. Hra používá vodu a podmáčené dno jako terénní omezení. Umístění vozů a jednotlivé fáze útoku jsou herní.
 
 - [Husitské muzeum v Táboře](https://www.husitskemuzeum.cz/sudomer-1420-z-pohledu-historie-a-archeologie/)
 - [Jihočeská univerzita, místopis Sudoměře](https://old.pf.jcu.cz/others/okoli/ost/sudomer.htm)
@@ -28,6 +28,21 @@ Doložené jádro: vítězství Žižkova vojska nad protivníky, mezi nimi Pra�
 - [Tvrz Malešov — historie](https://www.tvrzmalesov.cz/historie-tvrze)
 - [Městys Malešov — oficiální historie obce](https://malesov-kh.cz/mestys/historie-obce/)
 
+## Mladá Vožice — 5. dubna 1420
+
+Doložené jádro: ranní přepad městečka, jeho plaňkové opevnění a zisk koní a výzbroje. Hra zaměřuje útok na vstup do podhradí a dvě schematická místa se zásobami. Konkrétní brána, rozmístění stráží, délka obsazování a reakce obránců jsou herní. Hrad na vyvýšenině není cílem této mise.
+
+- [Město Mladá Vožice — nejstarší historie](https://www.mu-vozice.cz/2016/08/17/nejstarsi-historie/?print=print)
+
+## Kutná Hora — 21.–22. prosince 1421
+
+Doložené jádro: husité po obsazení Kutné Hory královskými oddíly čelili nebezpečí obklíčení, ale odpoutali se a stáhli do Kolína. Odborné výklady se liší v konkrétním čase úniku i v připisování podílu jednotlivým velitelům. Hra nepředkládá Žižku jako jediného autora celého plánu a užívá širší dataci. Zimní mapa, únikový koridor, pronásledování a vyvedení tří oddílů jsou herní interpretace.
+
+- [David Papajík: Hašek z Valdštejna a Kutná Hora, Historia Aperta](https://journals.uhk.cz/historia-aperta/cs/article/download/n51_2/pdf/1308)
+- [České muzeum stříbra — Kutná Hora husitská](https://www.cms-kh.cz/kutna-hora-husitska-0)
+
 ## Společná zjednodušení
 
 Velikost figur, počty oddílů, jejich dosahy, pohyb, doplňování záloh, zásoby, doba trvání, barvy pro rozlišení stran a hodnocení jsou herní. Mapy mají navodit základní taktické podmínky; nereprodukují celé území v měřítku. Podoba dobových staveb a výzbroje je obecná výtvarná interpretace počátku 15. století, nikoliv odborně ověřený soupis konkrétní bitvy.
+
+Scénářové fáze průzkumu, obchvatu a závěrečného náporu ani chování AI nejsou označené za doložený sled historických povelů. Mají přenést základní taktické podmínky do hry.

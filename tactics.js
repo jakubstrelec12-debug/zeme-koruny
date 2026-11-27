@@ -7,7 +7,7 @@ export function formationSlots(type,formation='block'){
 }
 export function coverBetween(a,b,defenses){
  let result={ranged:1,melee:1,label:''};
- for(const c of defenses){if(Math.hypot(b.x-c.x,b.z-c.z)>c.length/2+7)continue;
+ for(const c of defenses){if(c.active===false)continue;if(Math.hypot(b.x-c.x,b.z-c.z)>c.length/2+7)continue;
  const dx=Math.cos(c.angle),dz=-Math.sin(c.angle),nx=-dz,nz=dx;
  const da=(a.x-c.x)*nx+(a.z-c.z)*nz,db=(b.x-c.x)*nx+(b.z-c.z)*nz;
  if(da*db>0||Math.abs(da-db)<.001)continue;
