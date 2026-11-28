@@ -1,6 +1,6 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.7.0.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.8.0.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
@@ -79,6 +79,7 @@ node tests/operations.mjs
 node tests/eras.mjs
 node tests/field-orders.mjs
 node tests/navigation.mjs
+node tests/battle-input.mjs
 ```
 
 ## Licence
@@ -111,3 +112,14 @@ Základní barevné plochy nahradilo sedm sad lokálních fotografovaných mater
 Počáteční načtení zahrnuje přibližně 2 MB materiálů, které se následně znovu používají ve všech misích. Původ a licence: [ASSETS.md](ASSETS.md). Načítání obrázků má tři pokusy; materiály se načtou před první scénou. Varianta renderovacího cíle respektuje podporu plovoucích formátů GPU. Počet volání a trojúhelníků v diagnostice zahrnuje hlavní scénu, nikoli pouze závěrečný celoobrazovkový průchod.
 
 Ověření: všech dvanáct 3D scén s fotografovanými materiály, všechny polní cíle a původní testy mechanik. Čtyři hlavní operace nadále prošly aktivním dohráním pod palbou. Nativní rendery kontrolují skutečné shadery, fototextury a výstupní obraz; rychlost na fyzickém iPhonu jimi ověřena není.
+
+## Verze 0.8 — spolehlivější dotykové velení
+
+- Karta oddílu pouze vybírá, neposouvá kameru. Výběr funguje i přes očíslované značky nad vlastními oddíly. Zásah se počítá vůči skutečným postavám místo velkého kruhu kolem středu formace.
+- Drobný pohyb prstu při klepnutí se toleruje. Rozkaz používá původní místo dotyku; velké tažení v režimu velení neposune mapu ani nevydá rozkaz.
+- Mapu posouvají dva prsty, pravé/myší prostřední tlačítko nebo jednofingerové tažení s výslovně zapnutou ručkou. Uvolnění jednoho prstu po přiblížení nemůže vydat rozkaz. Zrušení gesta, ztráta zachycení a pauza čistí stav dotyků.
+- **Vojsko** obnoví kameru a běžné přiblížení u vybraného oddílu; současně vypne režim ručky. **Bojiště** přizpůsobí pohled prostoru mise a úkolům. Výhled při oddálení nezahlcuje mlha.
+- **Přesun** vynutí cílové místo i v blízkosti jiného vlastního oddílu. Přijatý rozkaz potvrdí zpráva a přerušovaná trasa. Nedostupný cíl nesmaže předchozí platný rozkaz. Ustupující oddíl vysvětlí, proč nemůže přijmout rozkaz.
+- Modely mají tvarovaná torza, stehna, drobné obličejové prvky, řemení a váčky. Značky odpovídají číslům na kartách a drží čitelnou velikost na obrazovce. Jde o dílčí zlepšení; původní výtvarný koncept zůstává nesplněným cílem, nejde o hotovou realistickou grafiku.
+
+Ověřeno syntetickými pointer událostmi nad skutečnou scénou: chvění prstu, výběr krajního vojáka, rozkaz u jiného oddílu, nulový pohyb kamery při výběru, uzamčené tažení jedním prstem, pohyb a přiblížení dvěma prsty, ukončení gesta, ručka, návrat kamery a pozastavení během dotyku. Kontrola zahrnuje všechny mise, krátkou mobilní obrazovku s vyhrazeným prostorem pro panely a skutečné nativní 3D vykreslení. Čtyři operace nadále prošly aktivním dohráním. Test neověřuje fyzický displej iPhonu ani chování konkrétního Safari.

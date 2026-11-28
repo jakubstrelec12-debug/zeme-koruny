@@ -1,6 +1,6 @@
-import {surfaceMaterial} from './visuals.js?v=0.7.0';
+import {surfaceMaterial} from './visuals.js?v=0.8.0';
 import * as THREE from './vendor/three.module.js';
-import {createNavigator} from './navigation.js?v=0.7.0';
+import {createNavigator} from './navigation.js?v=0.8.0';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function createWorld(scene,mission,mobile=false){
  let seed=1420+mission.id.length*197;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},rr=(a,b)=>a+rand()*(b-a);
