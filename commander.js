@@ -1,4 +1,4 @@
-import {present,coverBetween} from './tactics.js?v=0.8.0';
+import {present,coverBetween} from './tactics.js?v=0.9.0';
 const ranged=u=>u.ranged??['crossbow','bow','gun'].includes(u.type),distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function enemyPlan(u,c){
  const players=c.units.filter(v=>!v.enemy&&present(v)&&!v.evacuated),allies=c.units.filter(v=>v!==u&&v.enemy&&present(v)&&!v.routing);

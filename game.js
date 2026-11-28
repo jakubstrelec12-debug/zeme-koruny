@@ -1,15 +1,15 @@
-import {createBattleInput,pointSegmentDistance} from './battle-input.js?v=0.8.0';
-import {loadVisualAssets,createBattlePost,visualAssetCount} from './visuals.js?v=0.8.0';
-import {createFieldOrders} from './field-orders.js?v=0.8.0';
-import {eraNames,eraStats,evacuationOpen} from './eras.js?v=0.8.0';
+import {createBattleInput,pointSegmentDistance} from './battle-input.js?v=0.9.0';
+import {loadVisualAssets,createBattlePost,visualAssetCount} from './visuals.js?v=0.9.0';
+import {createFieldOrders} from './field-orders.js?v=0.9.0';
+import {eraNames,eraStats,evacuationOpen} from './eras.js?v=0.9.0';
 import * as THREE from './vendor/three.module.js';
-import {missions,adaptation} from './campaign.js?v=0.8.0';
-import {createWorld} from './world.js?v=0.8.0';
-import {createArmy} from './army.js?v=0.8.0';
-import {createOperation,operations} from './operations.js?v=0.8.0';
-import {enemyPlan} from './commander.js?v=0.8.0';
-import {createBattleAudio} from './audio.js?v=0.8.0';
-import {formations,formationNames,present,coverBetween,combatModifiers,moraleAfterHit} from './tactics.js?v=0.8.0';
+import {missions,adaptation} from './campaign.js?v=0.9.0';
+import {createWorld} from './world.js?v=0.9.0';
+import {createArmy} from './army.js?v=0.9.0';
+import {createOperation,operations} from './operations.js?v=0.9.0';
+import {enemyPlan} from './commander.js?v=0.9.0';
+import {createBattleAudio} from './audio.js?v=0.9.0';
+import {formations,formationNames,present,coverBetween,combatModifiers,moraleAfterHit} from './tactics.js?v=0.9.0';
 await loadVisualAssets();
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mobile=matchMedia('(pointer:coarse)').matches,scene=new THREE.Scene();scene.fog=new THREE.FogExp2('#b5bcab',.0065);
@@ -146,4 +146,4 @@ const mc=$('minimap').getContext('2d');function drawMap(){const w=180,h=130,px=x
 let last=performance.now();function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;if(mode==='playing'){missionTick(dt);elapsedUi+=dt;if(elapsedUi>.2){updateUI();drawMap();elapsedUi=0}}if(mode==='menu'){focus.x=-6+Math.sin(now*.000035)*2;updateCamera();for(const u of units)u.model.animate(now/1000,false,1,'idle',ground)}if(mode==='playing'||mode==='menu')world.update(dt,now/1000,camera);
  for(let i=shots.length-1;i>=0;i--){const s=shots[i];s.life-=dt;s.o.material.opacity=Math.max(0,s.life/s.max);if(s.life<=0){scene.remove(s.o);s.o.geometry.dispose();s.o.material.dispose();shots.splice(i,1)}}for(let i=dust.length-1;i>=0;i--){const d=dust[i];d.life-=dt;d.o.position.y+=dt*.8;d.o.position.x+=dt*.3;d.o.scale.addScalar(dt);d.o.material.opacity=Math.max(0,d.life*.3);if(d.life<=0){scene.remove(d.o);d.o.material.dispose();dust.splice(i,1)}}marker.material.opacity=Math.max(0,marker.material.opacity-dt*.6);updateRouteGuide();post.render(scene,camera)}
 resize();selectMission('sudomer');$('minimap').style.display='none';$('loading').classList.add('hidden');$('menu').classList.remove('hidden');requestAnimationFrame(frame);
-window.gameStatus=()=>({version:'0.8.0',controls:{panMode,moveIntent,activePointers:input.active},visuals:'Historical RTS',surfaceSets:visualAssetCount(),finalHold,orders:fieldOrders.completed,activeOrder:fieldOrders.status,era:mission.era||'medieval',mode,mission:mission.id,time,wave,phase:operation?.current.id,phaseIndex:operation?.index,finalPhase:operation?.final,evacuated,stockTaken:[...stockTaken],gateHP:world.structures[0]?.hp,events:battleLog,supplies,villageHP,kills,routs,fallen:army.fallenCount,captureTime,reliefArrived,selected:selected?.id,units:units.map(u=>({id:u.id,type:u.type,ammo:u.ammo,hp:u.hp,x:u.x,z:u.z,enemy:u.enemy,orders:u.route.length,morale:u.morale,routing:u.routing,escaped:u.escaped,formation:u.formation,charge:u.chargeDistance,task:u.task,ai:u.aiReason,evacuated:u.evacuated})),drawCalls:post.metrics.calls+1,triangles:post.metrics.triangles,camera:{x:focus.x,z:focus.z,distance:camDistance}});
+window.gameStatus=()=>({version:'0.9.0',controls:{panMode,moveIntent,activePointers:input.active},visuals:'Historical RTS',surfaceSets:visualAssetCount(),finalHold,orders:fieldOrders.completed,activeOrder:fieldOrders.status,era:mission.era||'medieval',mode,mission:mission.id,time,wave,phase:operation?.current.id,phaseIndex:operation?.index,finalPhase:operation?.final,evacuated,stockTaken:[...stockTaken],gateHP:world.structures[0]?.hp,events:battleLog,supplies,villageHP,kills,routs,fallen:army.fallenCount,captureTime,reliefArrived,selected:selected?.id,units:units.map(u=>({id:u.id,type:u.type,ammo:u.ammo,hp:u.hp,x:u.x,z:u.z,enemy:u.enemy,orders:u.route.length,morale:u.morale,routing:u.routing,escaped:u.escaped,formation:u.formation,charge:u.chargeDistance,task:u.task,ai:u.aiReason,evacuated:u.evacuated})),drawCalls:post.metrics.calls+1,triangles:post.metrics.triangles,camera:{x:focus.x,z:focus.z,distance:camDistance}});

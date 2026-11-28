@@ -1,6 +1,6 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.8.0.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.0.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
@@ -112,6 +112,12 @@ Základní barevné plochy nahradilo sedm sad lokálních fotografovaných mater
 Počáteční načtení zahrnuje přibližně 2 MB materiálů, které se následně znovu používají ve všech misích. Původ a licence: [ASSETS.md](ASSETS.md). Načítání obrázků má tři pokusy; materiály se načtou před první scénou. Varianta renderovacího cíle respektuje podporu plovoucích formátů GPU. Počet volání a trojúhelníků v diagnostice zahrnuje hlavní scénu, nikoli pouze závěrečný celoobrazovkový průchod.
 
 Ověření: všech dvanáct 3D scén s fotografovanými materiály, všechny polní cíle a původní testy mechanik. Čtyři hlavní operace nadále prošly aktivním dohráním pod palbou. Nativní rendery kontrolují skutečné shadery, fototextury a výstupní obraz; rychlost na fyzickém iPhonu jimi ověřena není.
+
+## Verze 0.9 — předrenderovaná historická grafika
+
+Pouze grafická aktualizace. Detailní průhledné atlasy nahrazují viditelné procedurální vojáky, jízdu, chalupy, městské domy, sruby, válečné vozy, nákladní auta, stromy a keře. Čtyři sady výzbroje a oděvů odpovídají obdobím husitských válek, 17. století, roku 1866 a roku 1945. Oddíly střídají klidovou fázi, dvě fáze chůze a útočnou fázi; obraz se zrcadlí podle směru pohybu. Jde o 2.5D vykreslení na prostorovém terénu, nikoli nové plnohodnotné 3D modely. Pevná orientace kamery umožňuje dávkovat prostředí do instancí. Původní modely poskytují prostorové stíny. Barevné zpracování je méně kontrastní, voda dostala jemné pohyblivé odlesky.
+
+Kolize, cesty, ovládání, úkoly, statistiky i obsah dvanácti misí zůstávají zachovány. Obrázky staveb jsou dobové výtvarné interpretace; nepředstavují přesné rekonstrukce konkrétních domů. Skutečné kontrolní rendery jsou na `grafika.html`.
 
 ## Verze 0.8 — spolehlivější dotykové velení
 
