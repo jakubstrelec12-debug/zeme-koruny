@@ -1,10 +1,10 @@
-# Země koruny — Husitská tažení
+# Země koruny — České země v bitvách
 
-Mobilní 3D strategie ze skutečných husitských bitev. **Verze 0.4.0.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.5.0.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
-## Šest hratelných misí
+## Devět hratelných misí
 
 | Mise | Datum | Hlavní herní cíl |
 | --- | --- | --- |
@@ -14,6 +14,9 @@ Mobilní 3D strategie ze skutečných husitských bitev. **Verze 0.4.0.**
 | Vyšehrad | 1. 11. 1420 | Obrana obléhací linie proti čelnímu a bočnímu útoku |
 | Kutná Hora | 21.–22. 12. 1421 | Průlom z obklíčení a vyvedení nejméně tří oddílů |
 | Malešov | 7. 6. 1424 | Obrana výšiny, protiútok a obsazení protějšího návrší |
+| Bílá hora | 8. 11. 1620 | Obrana do rozkazu k ústupu a záchrana tří oddílů |
+| Chlum | 3. 7. 1866 | Puškový boj zadního voje a vyvedení tří oddílů |
+| Pražské povstání | 5.–9. 5. 1945 | Obrana místní herní barikády před čelním útokem a obchvatem |
 
 Každá mise začíná historickým úvodem. Kronika uvádí velitele, protivníka, zdroje a odlišuje doložené události od herní interpretace. Výhry se ukládají lokálně; všechny mise lze hrát bez odemykání.
 
@@ -59,19 +62,26 @@ Potom otevři http://localhost:8080. Není třeba sestavení, účet ani API kl�
 
 ## Historické podklady a omezení
 
-Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické, nikoliv geodetické rekonstrukce. Počty jednotek, časování, zásoby a cíle představují herní zpracování. Hra netvrdí, že přesně zachycuje rozmístění vojáků nebo vzhled každé stavby. Grafika ještě nedosahuje detailů původního realistického konceptu. Zatím bez budování základny, kampaně mimo husitské války nebo ukládání rozehrané mise.
+Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické, nikoliv geodetické rekonstrukce. Počty jednotek, časování, zásoby a cíle představují herní zpracování. Hra netvrdí, že přesně zachycuje rozmístění vojáků nebo vzhled každé stavby. Grafika ještě nedosahuje detailů původního realistického konceptu. Zatím bez budování základny nebo ukládání rozehrané mise.
 
 ## Ověření
 
-Ověřeno vytvoření všech šesti 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Testy navíc ověřují průchod kolem překážek, účinek krytí, formace, nájezd proti zapřeným sudličníkům, útěk a obnovení morálky a vyčištění padlých po restartu. Zvuk je ověřen offline vykreslením Web Audio včetně ztlumení, konečných vzorků a špiček bez ořezu. Nové kontroly pokrývají kontakt jako spouštěč fáze, bránu jako skutečnou podmínku postupu, AI druhého sledu a obchvatu, prolomení a změnu kolize brány, obsazení dvou míst a úspěšný průlom při přeživších nepřátelích. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
+Ověřeno vytvoření všech devíti 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Testy navíc ověřují průchod kolem překážek, účinek krytí, formace, nájezd proti zapřeným sudličníkům, útěk a obnovení morálky a vyčištění padlých po restartu. Zvuk je ověřen offline vykreslením Web Audio včetně ztlumení, konečných vzorků a špiček bez ořezu. Nové kontroly pokrývají kontakt jako spouštěč fáze, bránu jako skutečnou podmínku postupu, AI druhého sledu a obchvatu, prolomení a změnu kolize brány, obsazení dvou míst a úspěšný průlom při přeživších nepřátelích. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
 
 Čisté testy herních pravidel:
 
 ```sh
 node tests/tactics.mjs
 node tests/operations.mjs
+node tests/eras.mjs
 ```
 
 ## Licence
 
 Three.js 0.170.0 je přibalen lokálně pod MIT licencí, viz `vendor/THREE-LICENSE.txt`. Modely, textury a textové shrnutí jsou vytvořené pro tento projekt; historické texty jsou vlastní parafráze uvedených podkladů.
+
+## Nové epochy ve verzi 0.5
+
+Menu rozděluje mise do čtyř období. Pikenýři, mušketýři a arkebuzíři roku 1620 mají vlastní modely zbraní; roku 1866 je nahrazují pěšáci s puškami, rakouskými bílými kabáty a pruskými tmavými uniformami. Roku 1945 bojují povstalci v civilním oblečení proti pěchotě v polních uniformách. Domy, zídky a městské barikády mají fyzický vliv na pohyb a kryt. Jde o schematickou dobovou stylizaci, ne o přesné uniformologické zpracování.
+
+Bílá hora a Chlum používají obranu s následným ústupem. Únik před rozkazem se nezapočítává. Po jeho vydání se zpřístupní cílová oblast a skončí možnost povolat nové posily. Záchrana tří oddílů je místní úspěch, historická porážka celé armády zůstává uvedena ve výsledku. Stávající splněné mise v úložišti prohlížeče zůstávají zachovány.

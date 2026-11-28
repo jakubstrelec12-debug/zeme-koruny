@@ -43,6 +43,24 @@ Doložené jádro: husité po obsazení Kutné Hory královskými oddíly čelil
 
 ## Společná zjednodušení
 
-Velikost figur, počty oddílů, jejich dosahy, pohyb, doplňování záloh, zásoby, doba trvání, barvy pro rozlišení stran a hodnocení jsou herní. Mapy mají navodit základní taktické podmínky; nereprodukují celé území v měřítku. Podoba dobových staveb a výzbroje je obecná výtvarná interpretace počátku 15. století, nikoliv odborně ověřený soupis konkrétní bitvy.
+Velikost figur, počty oddílů, jejich dosahy, pohyb, doplňování záloh, zásoby, doba trvání, barvy pro rozlišení stran a hodnocení jsou herní. Mapy mají navodit základní taktické podmínky; nereprodukují celé území v měřítku. Podoba dobových staveb a výzbroje je obecná výtvarná interpretace daného období, nikoliv odborně ověřený soupis konkrétní bitvy.
 
 Scénářové fáze průzkumu, obchvatu a závěrečného náporu ani chování AI nejsou označené za doložený sled historických povelů. Mají přenést základní taktické podmínky do hry.
+
+## Bílá hora — 8. listopadu 1620
+
+Doloženým základem jsou obranné postavení stavovského vojska a porážka od císařsko-ligistických sil. Mise představuje smyšlený úsek zadního voje, ne konkrétní pluk. Herní obrana a záchrana tří oddílů nemění historický výsledek. Vyhýbá se spornému vyprávění o posledním moravském odporu.
+
+- [VHÚ Praha – průběh bitvy a pozdější vnímání](https://www.vhu.cz/vyroci-400-let-bitvy-na-bile-hore-od-destabilizace-statu-k-celoevropske-valce-treti-cast/)
+
+## Chlum — 3. července 1866
+
+Herní pěší zadní voj je schematický místní úkol v historicky prohrané bitvě u Hradce Králové. Významné krytí ústupu dělostřelectvem a jezdectvem není plně simulováno. Pruské pušky mají rychlejší palbu; model nezachycuje všechny rozdíly přesnosti a balistiky. Výsledek výslovně uvádí pruské vítězství.
+
+- [Muzeum východních Čech – rozhodující bitva u Hradce Králové](https://www.muzeumhk.cz/muzeum-valky-1866/historie/680-rozhodujici-bitva-u-hradce-kralove.html)
+
+## Pražské povstání — 5.–9. května 1945
+
+Barikády a nesourodá výzbroj jsou historickým základem. Zobrazená ulice, útoky a počty oddílů jsou smyšlenou kompozicí. Hra nereprodukuje celé povstání ani konkrétní střet na Pankráci. Úvod uvádí širší souvislosti včetně ROA; závěr odlišuje dohodu z 8. května a příchod sovětských tanků 9. května. Tanky nejsou herní jednotkou.
+
+- [VHÚ Praha – povstání a jeho barikády](https://www.vhu.cz/exhibit/prazske-povstani-a-jeho-barikady/)

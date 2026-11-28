@@ -18,11 +18,11 @@ export function coverBetween(a,b,defenses){
  }}return result;
 }
 export function combatModifiers(a,b,ground,cover){
- const braced=b.type==='pike'&&b.hold&&!b.moving&&!b.routing;
+ const braced=b.type==='pike'&&b.bracing!==false&&b.hold&&!b.moving&&!b.routing;
  const charge=a.type==='knight'&&a.chargeDistance>=7&&!a.routing;
- const ranged=['bow','gun','crossbow'].includes(a.type);
+ const ranged=a.ranged??['bow','gun','crossbow'].includes(a.type);
  let multiplier=1;if(ground(a.x,a.z)-ground(b.x,b.z)>1)multiplier*=1.12;
- if(a.type==='pike'&&b.type==='knight')multiplier*=a.hold?2.05:1.5;
+ if(a.type==='pike'&&a.bracing!==false&&b.type==='knight')multiplier*=a.hold?2.05:1.5;
  if(a.formation==='line'&&ranged)multiplier*=1.08;
  multiplier*=Math.max(.65,.65+(a.morale??100)*.0035);
  if(charge)multiplier*=braced?.55:1.7;
