@@ -1,6 +1,6 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.6.0.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.7.0.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
@@ -101,3 +101,13 @@ Bílá hora a Chlum používají obranu s následným ústupem. Únik před rozk
 - Hledání cesty kontroluje i spojení skutečné pozice s navigační sítí a průchodnost každého sousedního úseku, aby nevedlo oddíly přes úzkou zeď.
 
 Ověření 0.6: všech 12 scén, dostupnost každého polního cíle, nativní kontrolní rendery pěti map, zákaz střelby skrz dům, doplňování střeliva, neopakovatelné odměny, podmínka dvou oddílů, termíny a zablokované přeskočení úkolu. Čtyři hlavní scénáře prošly automatizovaným hraním se skutečným pohybem, nepřátelskou palbou, posilami a zásobováním bez nezranitelnosti. Regrese výslovně ověřuje, že nečinná Praha s přivolanými střelci nezvítězí. Fyzický iPhone a skutečná vícedotyková gesta nejsou tímto testem ověřeny.
+
+## Verze 0.7 — nový vizuál historické RTS
+
+[Skutečné porovnání grafiky 0.6/0.7](https://jakubstrelec12-debug.github.io/zeme-koruny/grafika.html)
+
+Základní barevné plochy nahradilo sedm sad lokálních fotografovaných materiálů s normálovými mapami. Povrchy jsou mapované podle světových souřadnic, aby se textura nenatahovala přes jednotlivé stavební bloky. Terén kombinuje trávu, hlínu a půdu; cesty mají měkké okraje. Lesy mají objemové, nepravidelné koruny, keře, výraznější siluety a kontaktní stíny. Scéna používá přehlednější RTS kameru, HDR vykreslení, prostorové kontaktní ztmavení a sjednocené barevné podání. Řídicí panely nově připomínají pergamen a bronz. Voda má fyzikální materiál a rákosové břehy.
+
+Počáteční načtení zahrnuje přibližně 2 MB materiálů, které se následně znovu používají ve všech misích. Původ a licence: [ASSETS.md](ASSETS.md). Načítání obrázků má tři pokusy; materiály se načtou před první scénou. Varianta renderovacího cíle respektuje podporu plovoucích formátů GPU. Počet volání a trojúhelníků v diagnostice zahrnuje hlavní scénu, nikoli pouze závěrečný celoobrazovkový průchod.
+
+Ověření: všech dvanáct 3D scén s fotografovanými materiály, všechny polní cíle a původní testy mechanik. Čtyři hlavní operace nadále prošly aktivním dohráním pod palbou. Nativní rendery kontrolují skutečné shadery, fototextury a výstupní obraz; rychlost na fyzickém iPhonu jimi ověřena není.
