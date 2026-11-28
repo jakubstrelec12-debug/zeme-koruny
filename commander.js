@@ -1,7 +1,8 @@
-import {present,coverBetween} from './tactics.js?v=0.5.0';
+import {present,coverBetween} from './tactics.js?v=0.6.0';
 const ranged=u=>u.ranged??['crossbow','bow','gun'].includes(u.type),distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function enemyPlan(u,c){
  const players=c.units.filter(v=>!v.enemy&&present(v)&&!v.evacuated),allies=c.units.filter(v=>v!==u&&v.enemy&&present(v)&&!v.routing);
+ if(u.task==='raidGoal'&&u.goal&&Math.hypot(u.x-u.goal[0],u.z-u.goal[1])>5&&!players.some(v=>distance(v,u)<7))return{kind:'move',point:u.goal,reason:'Obchvat k ohroženému úseku'};
  const visible=players.filter(v=>distance(v,u)<(u.task==='guard'?23:30));
  if(!visible.length){if(u.task==='guard')return{kind:'hold',reason:'Střeží postavení'};return{kind:'move',point:u.goal,reason:u.task==='scout'?'Průzkum přístupu':'Postup k cíli'};}
  const scored=visible.map(t=>{let score=30-distance(u,t)+(100-t.morale)*.08;if(u.type==='knight'){if(ranged(t))score+=20;if(t.type==='pike'&&t.hold&&t.bracing!==false)score-=30;if(c.slow(t.x,t.z)<.7)score-=14;}if(ranged(u)&&t.type==='pike')score+=3;return{t,score}}).sort((a,b)=>b.score-a.score);const target=scored[0].t,d=distance(u,target),reach=c.stats[u.type].range;
@@ -9,8 +10,8 @@ export function enemyPlan(u,c){
   const front=allies.filter(v=>!ranged(v)&&v.type!=='knight').sort((a,b)=>distance(a,target)-distance(b,target))[0];
   const close=visible.find(v=>distance(v,u)<4.8&&!v.routing);
   if(close){const dx=u.x-close.x,dz=u.z-close.z,n=Math.hypot(dx,dz)||1;return{kind:'move',point:[u.x+dx/n*6,u.z+dz/n*6],reason:'Střelci ustupují za pěchotu'};}
-  if(d<=reach&&coverBetween(u,target,c.defenses).ranged>=.6)return{kind:'attack',target,reason:'Střelba z druhého sledu'};
-  if(u.ineffective>=2){const side=chooseSide(u,target,c);return{kind:'move',point:[target.x+reach*.7,target.z+side*6],reason:'Hledá volnou palebnou linii'};}
+  if(d<=reach&&(!c.lineOfSight||c.lineOfSight(u,target))&&coverBetween(u,target,c.defenses).ranged>=.6)return{kind:'attack',target,reason:'Střelba z druhého sledu'};
+  if(u.ineffective>=2||c.lineOfSight&&!c.lineOfSight(u,target)){const side=chooseSide(u,target,c);return{kind:'move',point:[target.x+reach*.7,target.z+side*6],reason:'Hledá volnou palebnou linii'};}
   if(front){const dx=front.x-target.x,dz=front.z-target.z,n=Math.hypot(dx,dz)||1;const p=[front.x+dx/n*4.5,front.z+dz/n*4.5+(u.id%2?1.5:-1.5)];if(distance(u,front)>4||d>reach)return{kind:'move',point:p,reason:'Střelci postupují za pěchotou'};}
   return{kind:'move',point:[target.x+reach*.8,target.z+2],reason:'Přesun do dostřelu'};
  }

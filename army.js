@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {formationSlots} from './tactics.js?v=0.5.0';
+import {formationSlots} from './tactics.js?v=0.6.0';
 export function createArmy(scene){
  const mat=(color,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness:metalness?.64:1,metalness});
  const M={red:mat('#75453c'),blue:mat('#555d61'),linen:mat('#b2a68c'),brown:mat('#62503d'),leather:mat('#3d352a'),skin:mat('#b6987b'),iron:mat('#888d87',.55),steel:mat('#6f7675',.62),dark:mat('#353a37'),wood:mat('#8e7756'),cream:mat('#d0c1a0'),horse:mat('#69503b'),horseDark:mat('#403831'),white:mat('#d9d2bc'),navy:mat('#313b51'),grey:mat('#59635a'),green:mat('#4f584a'),redband:mat('#bc5142')};
@@ -34,9 +34,9 @@ export function createArmy(scene){
  for(let i=0;i<soldiers.length;i++){const s=soldiers[i],phase=time-attackAt-i*.018,stroke=Math.max(0,1-Math.abs(phase-.18)/.18),reload=attacking&&phase>.3&&phase<attackLength-.2;
  s.g.scale.setScalar(i<living?1:0);const desired=slots[i],alpha=Math.min(1,dt*7);s.g.position.x+=(desired[0]-s.g.position.x)*alpha;s.g.position.z+=(desired[1]-s.g.position.z)*alpha;if(Math.abs(s.g.position.x-desired[0])+Math.abs(s.g.position.z-desired[1])>.01)settling=true;
  const worldX=group.position.x+s.g.position.x*Math.cos(group.rotation.y)+s.g.position.z*Math.sin(group.rotation.y),worldZ=group.position.z-s.g.position.x*Math.sin(group.rotation.y)+s.g.position.z*Math.cos(group.rotation.y),slopeY=terrainHeight?terrainHeight(worldX,worldZ)-group.position.y:0;
- s.g.position.y=s.baseY+slopeY+(moving?Math.abs(Math.sin(time*(rider?12:8)+s.phase))*(rider?.09:.045):0)-(reload&&(type==='gun'||firearm)?.13:0);
+ s.g.position.y=s.baseY+slopeY-(pose==='cover'?.23:0)+(moving?Math.abs(Math.sin(time*(rider?12:8)+s.phase))*(rider?.09:.045):0)-(reload&&(type==='gun'||firearm)?.13:0);
  s.upper.rotation.x=hit?-.15*Math.sin((time-hitAt)*16):moving?.04:reload?.11:0;s.upper.rotation.z=hit?Math.sin((time-hitAt)*19+s.phase)*.12:0;
- if(!rider){s.legs[0].rotation.x=moving?Math.sin(time*(pose==='routing'?12:9)+s.phase)*.45:0;s.legs[1].rotation.x=-s.legs[0].rotation.x}else for(const h of s.horseLegs)h.leg.rotation.x=moving?Math.sin(time*12+s.phase+h.phase*1.8)*.6:0;
+ if(!rider){s.legs[0].rotation.x=moving?Math.sin(time*(pose==='routing'?12:9)+s.phase)*.45:0;s.legs[1].rotation.x=-s.legs[0].rotation.x;if(pose==='cover'){s.legs[0].rotation.x=-.55;s.legs[1].rotation.x=.65}}else for(const h of s.horseLegs)h.leg.rotation.x=moving?Math.sin(time*12+s.phase+h.phase*1.8)*.6:0;
  if(melee){s.weapon.rotation.x=(pose==='brace'?.82:pose==='charge'?1.12:.05)+stroke*.82;s.arms[1].rotation.x=-stroke*.65-(pose==='brace'?.3:0)}else{s.weapon.rotation.x=stroke*-.3+(reload?.65:0);s.arms[0].rotation.x=reload?-.65+.13*Math.sin(time*8):0;s.arms[1].rotation.x=reload?-.3:0;}
  }
  group.updateMatrixWorld(true);inverse.copy(group.matrixWorld).invert();for(const {inst,list}of instances){list.forEach((p,i)=>{temp.multiplyMatrices(inverse,p.o.matrixWorld);inst.setMatrixAt(i,temp)});inst.instanceMatrix.needsUpdate=true}}

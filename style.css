@@ -33,3 +33,5 @@ body.clear-view #objective,body.clear-view #commands,body.clear-view #minimap{di
 @media(orientation:portrait){#campaign{max-height:245px}.campaign-footer{font-size:8px}}
 
 .era-heading{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#c9b78e;padding:1rem .7rem .35rem}.era-heading:first-child{padding-top:.3rem}#campaign{overflow-y:auto;max-height:46vh;overscroll-behavior:contain}@media(max-width:600px){#campaign{max-height:34vh}}
+
+#objective #task{font-size:14px;line-height:1.45}#task-detail{display:block;font-size:11px;color:#d1c9b4;margin:6px 0;line-height:1.4}#focus-objective{font-size:12px;padding:5px 10px;min-height:30px;margin:2px 0 7px;background:#9b7f4933;border:1px solid #b3965b77;color:#f1dfb8;border-radius:3px}#focus-objective[hidden]{display:none}#objective-label{display:none}.squad{min-width:155px}.squad small{font-size:9px}.era-heading{flex-shrink:0}.mission-card small{font-size:11px}@media(max-height:540px) and (orientation:landscape){#objective{max-width:230px}#task-detail{font-size:10px;margin:3px 0}#focus-objective{font-size:11px;min-height:27px;padding:3px 8px}.squad{min-width:146px}.squad small{font-size:8px}}

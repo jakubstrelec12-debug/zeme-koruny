@@ -64,3 +64,24 @@ Herní pěší zadní voj je schematický místní úkol v historicky prohrané 
 Barikády a nesourodá výzbroj jsou historickým základem. Zobrazená ulice, útoky a počty oddílů jsou smyšlenou kompozicí. Hra nereprodukuje celé povstání ani konkrétní střet na Pankráci. Úvod uvádí širší souvislosti včetně ROA; závěr odlišuje dohodu z 8. května a příchod sovětských tanků 9. května. Tanky nejsou herní jednotkou.
 
 - [VHÚ Praha – povstání a jeho barikády](https://www.vhu.cz/exhibit/prazske-povstani-a-jeho-barikady/)
+
+## Obrana Brna — 15. srpna 1645
+
+Podkladem jsou obléhání a odražený generální útok; velitelé města a Špilberku jsou odlišeni. Prachárna, jižní průlom a kontrolní bod brány jsou herní kompozice.
+
+- [Encyklopedie dějin města Brna](https://encyklopedie.brna.cz/home-mmb/?acc=profil-udalosti&load=141)
+
+## Trutnov — 27. června 1866
+
+Podkladem je Gablenzovo vítězství a boj o výšiny. Mise zobrazuje tři schematické kroky postupu. Přesná topografie, pluky a časování zde nejsou rekonstruovány. Vítězství v bitvě není zaměňováno za výsledek celé války.
+
+- [TIC Trutnov – válka 1866](https://www.ictrutnov.cz/prusko-rakouska-valka-1866)
+
+## Boj o rozhlas — 5. května 1945
+
+Podkladem jsou výzvy o pomoc a boj o budovu a boční přístupy. Zásobovací místo, cesty a pořadí úkolů jsou herní. Architektura rozhlasu je pouze výtvarným odkazem.
+
+- [Národní archiv – 5. květen](https://www.nacr.cz/labyrint/1945-rok-zlomu/kveten1945/05-05-1945)
+- [Český rozhlas – Vládní vojsko](https://www.rozhlas.cz/vladni-vojsko-8044980)
+
+Polní úkoly přidané do starších bitev, odměny, omezené posily a munice jsou herní mechanismy. Změna mise Praha na víceúkolovou operaci neznamená, že zobrazené zásobovací a zdravotnické trasy jsou doloženy pro konkrétní ulici.

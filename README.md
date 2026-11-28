@@ -1,10 +1,10 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.5.0.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.6.0.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
-## Devět hratelných misí
+## Dvanáct hratelných misí
 
 | Mise | Datum | Hlavní herní cíl |
 | --- | --- | --- |
@@ -16,7 +16,10 @@ Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **V
 | Malešov | 7. 6. 1424 | Obrana výšiny, protiútok a obsazení protějšího návrší |
 | Bílá hora | 8. 11. 1620 | Obrana do rozkazu k ústupu a záchrana tří oddílů |
 | Chlum | 3. 7. 1866 | Puškový boj zadního voje a vyvedení tří oddílů |
-| Pražské povstání | 5.–9. 5. 1945 | Obrana místní herní barikády před čelním útokem a obchvatem |
+| Pražské povstání | 5.–9. 5. 1945 | Barikáda, severní zásoby, jižní průchod a zajištění křižovatky |
+| Obrana Brna | 15. 8. 1645 | Prachárna, jižní průlom a obrana brány |
+| Trutnov | 27. 6. 1866 | Postup přes předpolí a svah k výšině |
+| Boj o rozhlas | 5. 5. 1945 | Střelivo, boční přístup a zajištění prostoru před rozhlasem |
 
 Každá mise začíná historickým úvodem. Kronika uvádí velitele, protivníka, zdroje a odlišuje doložené události od herní interpretace. Výhry se ukládají lokálně; všechny mise lze hrát bez odemykání.
 
@@ -66,7 +69,7 @@ Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické
 
 ## Ověření
 
-Ověřeno vytvoření všech devíti 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Testy navíc ověřují průchod kolem překážek, účinek krytí, formace, nájezd proti zapřeným sudličníkům, útěk a obnovení morálky a vyčištění padlých po restartu. Zvuk je ověřen offline vykreslením Web Audio včetně ztlumení, konečných vzorků a špiček bez ořezu. Nové kontroly pokrývají kontakt jako spouštěč fáze, bránu jako skutečnou podmínku postupu, AI druhého sledu a obchvatu, prolomení a změnu kolize brány, obsazení dvou míst a úspěšný průlom při přeživších nepřátelích. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
+Ověřeno vytvoření všech dvanácti 3D scén a skutečné vykreslení přes WebGL2/EGL. Funkční testy kontrolují historické úvody, pozastavení, výběr oddílů, rozkazy, zálohy, podmáčený terén a obcházení vody, pomoc na Vítkově, obsazení cíle u Malešova, boj, porážku, opakování a zaznamenávání vítězství. Testy navíc ověřují průchod kolem překážek, účinek krytí, formace, nájezd proti zapřeným sudličníkům, útěk a obnovení morálky a vyčištění padlých po restartu. Zvuk je ověřen offline vykreslením Web Audio včetně ztlumení, konečných vzorků a špiček bez ořezu. Nové kontroly pokrývají kontakt jako spouštěč fáze, bránu jako skutečnou podmínku postupu, AI druhého sledu a obchvatu, prolomení a změnu kolize brány, obsazení dvou míst a úspěšný průlom při přeživších nepřátelích. Nativní kontrolní render neověřuje rychlost na fyzickém iPhonu ani skutečné vícedotykové ovládání zařízení.
 
 Čisté testy herních pravidel:
 
@@ -74,6 +77,8 @@ Ověřeno vytvoření všech devíti 3D scén a skutečné vykreslení přes Web
 node tests/tactics.mjs
 node tests/operations.mjs
 node tests/eras.mjs
+node tests/field-orders.mjs
+node tests/navigation.mjs
 ```
 
 ## Licence
@@ -85,3 +90,14 @@ Three.js 0.170.0 je přibalen lokálně pod MIT licencí, viz `vendor/THREE-LICE
 Menu rozděluje mise do čtyř období. Pikenýři, mušketýři a arkebuzíři roku 1620 mají vlastní modely zbraní; roku 1866 je nahrazují pěšáci s puškami, rakouskými bílými kabáty a pruskými tmavými uniformami. Roku 1945 bojují povstalci v civilním oblečení proti pěchotě v polních uniformách. Domy, zídky a městské barikády mají fyzický vliv na pohyb a kryt. Jde o schematickou dobovou stylizaci, ne o přesné uniformologické zpracování.
 
 Bílá hora a Chlum používají obranu s následným ústupem. Únik před rozkazem se nezapočítává. Po jeho vydání se zpřístupní cílová oblast a skončí možnost povolat nové posily. Záchrana tří oddílů je místní úspěch, historická porážka celé armády zůstává uvedena ve výsledku. Stávající splněné mise v úložišti prohlížeče zůstávají zachovány.
+
+## Verze 0.6 — aktivní polní úkoly
+
+- Praha vyžaduje tři povinné přesuny a závěrečnou obranu dvěma oddíly. Najmutí jediného střeleckého oddílu bez rozkazů již nevede k vítězství. Čas nedokáže přeskočit nesplněný úkol.
+- Brno 1645, Trutnov 1866 a Boj o rozhlas mají vlastní mapové prvky, historické úvody a tři úkoly. Sudoměř, Vítkov, Vyšehrad a Malešov rozšiřují původní obranu o polní úkol s odměnou.
+- V roce 1945 mají vlastní oddíly omezený počet salv (STŘ). Zadní zásobovací místo obnovuje munici, pokud u něj není bezprostřední nepřítel; zajištění střeliva obnoví zásoby bojujících skupin. Nepřátelská munice se samostatně nepočítá.
+- Budovy a vozidla blokují střelbu. Nízké zdi a vozy poskytují kryt. Nájezdové oddíly mohou postupovat k cíli mimo hlavní frontu a vybrané fáze mají omezené posily. Finální úsek se drží 20 sekund dvěma oddíly; není třeba pronásledovat zbylé vzdálené hlídky přes celou mapu.
+- Nové fasády, zasklená okna, římsy, taškové střechy, svody, částečně zničený blok, dekorativní nákladní auta, zásobovací bedny a improvizované barikády. Vozidla nejsou ovladatelnými bojovými jednotkami. Grafika zůstává stylizovanou procedurální 3D scénou.
+- Hledání cesty kontroluje i spojení skutečné pozice s navigační sítí a průchodnost každého sousedního úseku, aby nevedlo oddíly přes úzkou zeď.
+
+Ověření 0.6: všech 12 scén, dostupnost každého polního cíle, nativní kontrolní rendery pěti map, zákaz střelby skrz dům, doplňování střeliva, neopakovatelné odměny, podmínka dvou oddílů, termíny a zablokované přeskočení úkolu. Čtyři hlavní scénáře prošly automatizovaným hraním se skutečným pohybem, nepřátelskou palbou, posilami a zásobováním bez nezranitelnosti. Regrese výslovně ověřuje, že nečinná Praha s přivolanými střelci nezvítězí. Fyzický iPhone a skutečná vícedotyková gesta nejsou tímto testem ověřeny.

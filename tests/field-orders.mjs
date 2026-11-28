@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {createFieldOrders} from '../field-orders.js';
+import {createOperation,operations} from '../operations.js';
+import {missions} from '../campaign.js';
+const f=createFieldOrders(),phase={checkpoint:{id:'street',x:20,z:0,hold:5,units:2,deadline:30,reward:80}};
+const u=(x,enemy=false)=>({x,z:0,enemy,hp:100,routing:false,escaped:false});
+f.begin(phase,0);assert.equal(f.tick(5,5,[u(0),u(0)]).progress,0,'Idle starting army does not capture remote points');
+assert.equal(f.tick(5,10,[u(20)]).progress,0,'Two-unit objective needs two squads');
+assert.equal(f.tick(3,13,[u(20),u(21),u(22,true)]).progress,0,'Enemy contest blocks progress');
+f.tick(3,16,[u(20),u(21)]);assert.equal(f.tick(2,18,[u(20),u(21)]).newlyComplete,true);assert.equal(f.tick(1,19,[u(20),u(21)]).newlyComplete,false,'Reward is delivered once');
+f.begin({checkpoint:{id:'late',x:20,z:0,hold:5,deadline:10}},20);assert.equal(f.tick(1,31,[u(0)]).failed,true,'Unfinished timed objective fails');
+const m=missions.find(m=>m.id==='praha1945'),op=createOperation(m);op.tick(0,{});op.tick(20,{enemies:0});op.tick(70,{enemies:0});assert.equal(op.current.id,'ammo');assert.equal(op.tick(9999,{enemies:0,ordersComplete:false}),null,'No timeout can bypass an explicit objective');assert.equal(op.tick(10000,{enemies:0,ordersComplete:true}).phase.id,'side');
+for(const id of ['praha1945','brno','trutnov','rozhlas'])assert.equal(operations[id].filter(p=>p.checkpoint).length,3);
+for(const id of ['sudomer','vitkov','vysehrad','malesov'])assert(operations[id].some(p=>p.checkpoint));
+console.log('PASS: mandatory movement, two-squad goals, contest, deadlines, single rewards, no automatic phase skipping and eight expanded scenarios.');
