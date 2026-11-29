@@ -1,1 +1,1 @@
-export {createBattleTerrain as createSudomerTerrain,createSudomerWater,addContactShadows} from './battlefield-visuals.js?v=0.9.5';
+export {createBattleTerrain as createSudomerTerrain,createSudomerWater,addContactShadows} from './battlefield-visuals.js?v=0.9.6';

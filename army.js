@@ -1,8 +1,8 @@
-import {unitVisualProfile} from './visual-profiles.js?v=0.9.5';
-import {unitFeet} from './unit-frames.js?v=0.9.5';
-import {illustration,shadowProxy} from './illustrated.js?v=0.9.5';
+import {unitVisualProfile} from './visual-profiles.js?v=0.9.6';
+import {unitFeet} from './unit-frames.js?v=0.9.6';
+import {illustration,shadowProxy} from './illustrated.js?v=0.9.6';
 import * as THREE from './vendor/three.module.js';
-import {formationSlots} from './tactics.js?v=0.9.5';
+import {formationSlots} from './tactics.js?v=0.9.6';
 export function createArmy(scene){
  const mat=(color,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness:metalness?.64:1,metalness});
  const M={red:mat('#913f30'),blue:mat('#365567'),linen:mat('#b2a68c'),brown:mat('#62503d'),leather:mat('#3d352a'),skin:mat('#b6987b'),iron:mat('#888d87',.55),steel:mat('#6f7675',.62),dark:mat('#353a37'),wood:mat('#8e7756'),cream:mat('#d0c1a0'),horse:mat('#69503b'),horseDark:mat('#403831'),white:mat('#d9d2bc'),navy:mat('#313b51'),grey:mat('#59635a'),green:mat('#4f584a'),redband:mat('#bc5142')};

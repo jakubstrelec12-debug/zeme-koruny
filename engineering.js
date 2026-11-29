@@ -1,8 +1,8 @@
-import {surfaceMaterial} from './visuals.js?v=0.9.5';
-import {buildingRules,footprint,inside} from './fortifications.js?v=0.9.5';
+import {surfaceMaterial} from './visuals.js?v=0.9.6';
+import {buildingRules,footprint,inside} from './fortifications.js?v=0.9.6';
 import * as THREE from './vendor/three.module.js';
-import {illustration,billboardRotation,billboardUp} from './illustrated.js?v=0.9.5';
-import {createNavigator} from './navigation.js?v=0.9.5';
+import {illustration,billboardRotation,billboardUp} from './illustrated.js?v=0.9.6';
+import {createNavigator} from './navigation.js?v=0.9.6';
 // Existing illustration style is preserved; continuous walls use matching timber and masonry geometry.
 export function createEngineering(c){
  const works=[],sites=[],objects=new Set();let nextId=1;
@@ -70,8 +70,11 @@ export function createEngineering(c){
   const anchor=new THREE.Group();anchor.position.set(p.x,c.ground(p.x,p.z),p.z);group.add(anchor);w.effectGroup=anchor;
   const bar=new THREE.Mesh(new THREE.PlaneGeometry(3,.12),new THREE.MeshBasicMaterial({color:'#a4bf87',depthTest:false}));bar.position.set(p.x,c.ground(p.x,p.z)+height*.8,p.z);bar.rotation.copy(billboardRotation);bar.renderOrder=12;group.add(bar);w.bar=bar;works.push(w);return w;
  }
- function addSite(p){const group=new THREE.Group();c.root.add(group);objects.add(group);asset(group,'props',1,0,p.x,p.z,2.7,2.5,.1);const geo=new THREE.RingGeometry(3.8,3.95,48);geo.rotateX(-Math.PI/2);const ring=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:'#d0bb86',transparent:true,opacity:.65,depthWrite:false}));ring.position.set(p.x,c.ground(p.x,p.z)+.08,p.z);group.add(ring);const v={group,ring};sites.push(v);return v;}
+ function addSite(p){const group=new THREE.Group();c.root.add(group);objects.add(group);asset(group,'props',p.kind==='camp'?0:1,0,p.x,p.z,p.kind==='camp'?6.5:2.7,p.kind==='camp'?5.5:2.5,p.kind==='camp'?.16:.1);const geo=new THREE.RingGeometry(3.8,3.95,48);geo.rotateX(-Math.PI/2);const ring=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:'#d0bb86',transparent:true,opacity:.65,depthWrite:false}));ring.position.set(p.x,c.ground(p.x,p.z)+.08,p.z);group.add(ring);const v={group,ring};sites.push(v);return v;}
+
+ function updateSupplyRoute(v,route,connected){if(!v.supplyLine){v.supplyLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:'#b6ca8b',transparent:true,opacity:.6,dashSize:.65,gapSize:.35,depthWrite:false}));v.group.add(v.supplyLine);}const line=v.supplyLine;line.visible=route.length>1;if(!line.visible)return;const points=[];for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],steps=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])));for(let n=0;n<=steps;n++){const x=a[0]+(b[0]-a[0])*n/steps,z=a[1]+(b[1]-a[1])*n/steps;points.push(new THREE.Vector3(x,c.ground(x,z)+.13,z));}}line.geometry.dispose();line.geometry=new THREE.BufferGeometry().setFromPoints(points);line.material.color.set(connected?'#bfd395':'#df9a70');line.computeLineDistances();
+ }
  function updateSite(v,owner,contested,progress){v.ring.material.color.set(contested?'#e1ae63':owner==='player'?'#a4bf87':owner==='enemy'?'#c27662':'#d0bb86');v.ring.material.opacity=.45+progress*.45;}
  function reset(){for(const w of works)removeWork(w);works.length=0;for(const v of sites)if(objects.has(v.group))release(v.group);sites.length=0;}
- return{works,sites,validatePlan,addBuilding,validate,addWork,setProgress,completeWork,removeWork,damageWork,repairWork,addSite,updateSite,reset};
+ return{works,sites,validatePlan,addBuilding,validate,addWork,setProgress,completeWork,removeWork,damageWork,repairWork,addSite,updateSite,updateSupplyRoute,reset};
 }

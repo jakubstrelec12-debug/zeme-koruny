@@ -1,8 +1,36 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.5.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.6.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
+
+## Strategická bitva — Předpolí Vyšehradu (0.9.6)
+
+V menu otevři **Strategická bitva**. Jde o samostatné fiktivní cvičení na historickém pozadí roku 1420, s úvodem a podklady z kroniky Vyšehradu. Nevydává ekonomiku, rozestavení ani alternativní výsledky za rekonstrukci skutečné bitvy. Původních 12 historických misí, volné obléhání a průvodce zůstávají dostupné.
+
+Začínáš se 240 zásobami, dvěma sudličníky a kušníky. Bez držení zdrojů žádné zásoby automaticky nepřibývají. Každý bod musíš skutečně obsadit 9 s; první vlastní zajištění dá jednou 25 zásob. Příjem zastaví napadení bodu, jeho ztráta nebo nepřítel do 5,5 m od průchozí zásobovací cesty do tábora. Dokončené vlastní brány cestu zachovávají. Přerušované trasy na mapě jsou zelené při zásobování a červené při blokádě.
+
+| Bod | Příjem | Podmínka |
+| --- | ---: | --- |
+| A — vesnice a potraviny | 1,20 zásoby/s | Vlastní nenapadený bod a volná cesta |
+| B — les a stavební zásoby | 0,80 zásoby/s | Navíc potřebuje dokončený sklad |
+| C — obchodní cesta | 1,50 zásoby/s | Vlastní nenapadený bod a volná cesta |
+
+Sklad sám další zásoby nevytváří. V této bitvě se posily vždy cvičí v kasárnách, nelze je okamžitě povolat do týlu.
+
+| Tábor | Armáda včetně výcviku | Kapacita zásob | Rozvoj |
+| --- | ---: | ---: | --- |
+| I | 4 oddíly | 260 | Počáteční stav; sudličníci a kušníci |
+| II | 7 oddílů | 450 | 120 zásob, 20 s; sklad a 1 zásobovaný vlastní bod; odemkne píšťalníky |
+| III | 10 oddílů | 650 | 180 zásob, 25 s; sklad, kasárna a 2 zásobované vlastní body; odemkne jízdu |
+
+Rozvoj se pozastaví při nepříteli do 12 m od tábora. Výcvik stojí 50 zásob za sudličníky, 60 za kušníky, 80 za píšťalníky a 105 za jízdu. Základní časy jsou 18 / 20 / 24 / 28 s, tábor II je zkrátí na 90 % a III na 80 % (zaokrouhleno nahoru). Fronta kasáren má tři místa; platí společný limit armády. Již zahájený výcvik si ponechá svůj zaplacený čas.
+
+**Role:** sudličníci na pozici chrání blízké střelce před pěchotou a čelí jízdě. Jízda má vyšší účinek proti střelcům a do boku protivníka, který bojuje s jiným cílem. Píšťalníci mají bonus proti jízdě. Výhody doplňují původní terén, morálku, kryt a formace; nejsou automatickou výhrou podle typu oddílu.
+
+**Soupeř:** první útok přijde za 90 s (lze ho spustit dříve), další v odstupu 75 s. Patnáct sekund předem průzkum oznámí zvolený směr. Soupeř vyhodnotí slabší bok, zastoupení pěchoty/střelců a opevnění. Součástí útoku může být výpad na zásobování, jednotky mohou přebírat body a ničit sklady. Má celkem 18 útočných oddílů ve čtyřech útocích plus počáteční stráže. Pokud na bojišti zůstává příliš mnoho útočníků, další útok se odloží.
+
+**Tři výhry:** odrazit všechny čtyři útoky při zachování vlastního tábora; po zahájení bitvy s táborem II držet nepřátelský tábor dvěma bojeschopnými oddíly 20 s; nebo za stejných podmínek kontrolovat cestu C a držet nepřátelský sklad jedním oddílem 35 s. Zásobovací výpad vyžaduje méně vojáků u skladu než přímé dobytí tábora, ale současně musíš udržet cestu C. Blízký nepřítel obsazování zablokuje, nedržený postup klesá. Výběr plánu v **Tábor a plán** nastaví pokyny a označený cíl; ostatní cesty nezamyká. Ztráta vlastního tábora znamená porážku.
 
 ## Jednodušší ovládání na mobilu (0.9.5)
 
@@ -110,6 +138,7 @@ node tests/field-orders.mjs
 node tests/navigation.mjs
 node tests/battle-input.mjs
 node tests/mobile-controls.mjs
+node tests/strategy-battle.mjs
 node tests/fortifications.mjs
 ```
 

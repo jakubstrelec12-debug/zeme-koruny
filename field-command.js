@@ -1,5 +1,5 @@
-import {buildingRules,buildingName,inside} from './fortifications.js?v=0.9.5';
-import {present} from './tactics.js?v=0.9.5';
+import {buildingRules,buildingName,inside} from './fortifications.js?v=0.9.6';
+import {present} from './tactics.js?v=0.9.6';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),limit=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const commandRules={strike:{energy:35,cooldown:26},cover:{energy:25,cooldown:30},regroup:{cost:10,duration:6},recover:{cost:35,duration:10},build:{cost:50,duration:12},repair:{cost:25,duration:8}};
 export function createFieldCommand(c){
@@ -82,14 +82,15 @@ export function createFieldCommand(c){
  function register(u){state(u);}
  function tick(dt){if(closed)return;
   for(const p of posts){const friendly=alive().some(u=>!u.enemy&&!u.routing&&dist(u,p)<4.2),hostile=alive().some(u=>u.enemy&&!u.routing&&dist(u,p)<5.3);p.threatened=alive().some(u=>!u.routing&&u.enemy===(p.owner==='player')&&p.owner!=='neutral'&&dist(u,p)<12);p.contested=friendly&&hostile||p.threatened;const side=friendly&&!hostile?'player':hostile&&!friendly?'enemy':null;
-   if(side&&side!==p.owner){if(p.capturing!==side){p.capturing=side;p.progress=0;c.event(side==='player'?'Oddíl zajišťuje skladiště '+p.name+' · udrž bod 9 s.':'Nepřítel přebírá skladiště '+p.name+' · zasáhni, než ho obsadí.');}p.progress+=dt;if(p.progress>=9){p.owner=side;p.progress=0;p.capturing=null;if(side==='player'&&!p.claimed){p.claimed=true;c.gain(35);}c.event(side==='player'?'Skladiště '+p.name+' zajištěno · příjem zásob a předsunuté doplňování.':'Nepřítel obsadil skladiště '+p.name+'.');}}
+   if(side&&side!==p.owner){if(p.capturing!==side){p.capturing=side;p.progress=0;c.event(side==='player'?'Oddíl zajišťuje skladiště '+p.name+' · udrž bod 9 s.':'Nepřítel přebírá skladiště '+p.name+' · zasáhni, než ho obsadí.');}p.progress+=dt;if(p.progress>=9){p.owner=side;p.progress=0;p.capturing=null;if(side==='player'&&!p.claimed){p.claimed=true;c.gain(c.mission.siteBonus??35);}c.event(side==='player'?'Skladiště '+p.name+' zajištěno · příjem zásob a předsunuté doplňování.':'Nepřítel obsadil skladiště '+p.name+'.');}}
    else{p.progress=Math.max(0,p.progress-dt*.6);if(!p.progress)p.capturing=null;}
-   if(p.owner==='player'&&!hostile&&!p.threatened)c.gain(dt*.45);
+   if(p.owner==='player'&&!hostile&&!p.threatened)c.gain(dt*(c.mission.siteIncome??.45));
    if(p.owner==='enemy'&&!friendly&&!p.threatened)for(const u of alive().filter(u=>u.enemy&&dist(u,p)<5)){u.morale=Math.min(100,u.morale+dt*1.2);}
    c.world.engineering.updateSite(p.visual,p.owner,p.contested,p.progress/9);
   }
  }
- for(const [i,side]of [-1,1].entries()){
+ if(c.mission.siteSpecs){for(const spec of c.mission.siteSpecs){const point=c.freePoint(spec.x,spec.z);if(!point)throw new Error('Resource site cannot be placed: '+spec.name);const p={...spec,x:point[0],z:point[1],owner:'neutral',progress:0,capturing:null,claimed:false,contested:false};p.visual=c.world.engineering.addSite(p);posts.push(p);}}
+ else for(const [i,side]of [-1,1].entries()){
   const desired=c.mission.urban?[-21,side*11.5]:[Math.max(-29,c.mission.rally[0]+4),side*16],candidates=[desired,[Math.max(-31,c.mission.rally[0]-6),side*15],[-34,side*13],[-29,side*23]];let point=null;for(const candidate of candidates){const p=c.freePoint(...candidate);if(p&&!(c.mission.friendly||[]).some(([,x,z])=>Math.hypot(x-p[0],z-p[1])<6.5)&&c.world.route(...c.mission.rally,...p).length&&!posts.some(v=>Math.hypot(v.x-p[0],v.z-p[1])<12)){point=p;break;}}
   if(!point)continue;
   const p={id:i+1,name:i?'B':'A',x:point[0],z:point[1],owner:'neutral',progress:0,capturing:null,claimed:false,contested:false};p.visual=c.world.engineering.addSite(p);posts.push(p);
