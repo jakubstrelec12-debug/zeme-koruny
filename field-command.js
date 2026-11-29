@@ -1,4 +1,4 @@
-import {present} from './tactics.js?v=0.9.3';
+import {present} from './tactics.js?v=0.9.3r2';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),limit=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const commandRules={strike:{energy:35,cooldown:26},cover:{energy:25,cooldown:30},regroup:{cost:10,duration:6},recover:{cost:35,duration:10},build:{cost:50,duration:12},repair:{cost:25,duration:8}};
 export function createFieldCommand(c){
@@ -52,12 +52,12 @@ export function createFieldCommand(c){
   if(u.routing||!present(u)){cancel(u,'Oddíl nemůže pokračovat v práci');return false;}
   if(danger(u,12)){cancel(u,'Práci přerušil blížící se nepřítel');return false;}
   if(j.id==='repair'&&!j.target?.active){cancel(u,'Opravovaný kryt byl zničen');return false;}
-  if(j.id==='build'&&Math.hypot(u.x-j.x,u.z-j.z)>1.4)return false;
+  if(j.id==='build'&&Math.hypot(u.x-j.x,u.z-j.z)>.4){j.waiting=c.units.some(v=>v!==u&&!v.enemy&&present(v)&&Math.hypot(v.x-j.x,v.z-j.z)<1.8);if(j.waiting&&!j.warned){j.warned=true;c.event('Stavba čeká: odveď jiný oddíl ze středu staveniště.');}return false;}j.waiting=false;
   u.route=[];u.hold=true;u.moving=false;u.target=null;j.progress+=dt;
   if(j.work)c.world.engineering.setProgress(j.work,j.progress/j.duration);
   if(j.progress<j.duration)return true;
   if(j.id==='build'){
-   if(!c.world.engineering.completeWork(j.work,c.units.filter(present))){j.progress=j.duration-.1;return true;}
+   if(!c.world.engineering.completeWork(j.work,c.units.filter(present))){j.progress=j.duration-.1;j.waiting=true;if(!j.warned){j.warned=true;c.event('Stavba čeká: odveď oddíl z budovaného křídla.');}return true;}
    c.event('Polní kryt dokončen · střelci za ním mají ochranu.');
   }else if(j.id==='repair'){if(j.target?.active)c.world.engineering.repairWork(j.target);c.event('Polní kryt opraven.');}
   else{u.morale=Math.min(100,u.morale+(j.id==='regroup'?40:25));s.energy=Math.min(100,s.energy+(j.id==='regroup'?55:35));if(j.id==='recover'){u.hp=Math.min(u.maxHP,u.hp+u.maxHP*.3);if(u.ammo!==null)u.ammo=u.maxAmmo;}c.event(j.id==='regroup'?'Oddíl znovu nabral síly a odvahu.':'Oddíl ošetřen a doplněn.');}
@@ -68,7 +68,7 @@ export function createFieldCommand(c){
  function register(u){state(u);}
  function tick(dt){if(closed)return;
   for(const p of posts){const friendly=alive().some(u=>!u.enemy&&!u.routing&&dist(u,p)<4.2),hostile=alive().some(u=>u.enemy&&!u.routing&&dist(u,p)<5.3);p.threatened=alive().some(u=>!u.routing&&u.enemy===(p.owner==='player')&&p.owner!=='neutral'&&dist(u,p)<12);p.contested=friendly&&hostile||p.threatened;const side=friendly&&!hostile?'player':hostile&&!friendly?'enemy':null;
-   if(side&&side!==p.owner){if(p.capturing!==side){p.capturing=side;p.progress=0;}p.progress+=dt;if(p.progress>=9){p.owner=side;p.progress=0;p.capturing=null;if(side==='player'&&!p.claimed){p.claimed=true;c.gain(35);}c.event(side==='player'?'Skladiště '+p.name+' zajištěno · příjem zásob a předsunuté doplňování.':'Nepřítel obsadil skladiště '+p.name+'.');}}
+   if(side&&side!==p.owner){if(p.capturing!==side){p.capturing=side;p.progress=0;c.event(side==='player'?'Oddíl zajišťuje skladiště '+p.name+' · udrž bod 9 s.':'Nepřítel přebírá skladiště '+p.name+' · zasáhni, než ho obsadí.');}p.progress+=dt;if(p.progress>=9){p.owner=side;p.progress=0;p.capturing=null;if(side==='player'&&!p.claimed){p.claimed=true;c.gain(35);}c.event(side==='player'?'Skladiště '+p.name+' zajištěno · příjem zásob a předsunuté doplňování.':'Nepřítel obsadil skladiště '+p.name+'.');}}
    else{p.progress=Math.max(0,p.progress-dt*.6);if(!p.progress)p.capturing=null;}
    if(p.owner==='player'&&!hostile&&!p.threatened)c.gain(dt*.45);
    if(p.owner==='enemy'&&!friendly&&!p.threatened)for(const u of alive().filter(u=>u.enemy&&dist(u,p)<5)){u.morale=Math.min(100,u.morale+dt*1.2);}
@@ -76,12 +76,12 @@ export function createFieldCommand(c){
   }
  }
  for(const [i,side]of [-1,1].entries()){
-  const desired=c.mission.urban?[-21,side*8.5]:[Math.max(-29,c.mission.rally[0]+4),side*16],candidates=[desired,[Math.max(-31,c.mission.rally[0]-6),side*15],[-34,side*13],[-29,side*23]];let point=null;for(const candidate of candidates){const p=c.freePoint(...candidate);if(p&&c.world.route(...c.mission.rally,...p).length&&!posts.some(v=>Math.hypot(v.x-p[0],v.z-p[1])<12)){point=p;break;}}
+  const desired=c.mission.urban?[-21,side*11.5]:[Math.max(-29,c.mission.rally[0]+4),side*16],candidates=[desired,[Math.max(-31,c.mission.rally[0]-6),side*15],[-34,side*13],[-29,side*23]];let point=null;for(const candidate of candidates){const p=c.freePoint(...candidate);if(p&&!(c.mission.friendly||[]).some(([,x,z])=>Math.hypot(x-p[0],z-p[1])<6.5)&&c.world.route(...c.mission.rally,...p).length&&!posts.some(v=>Math.hypot(v.x-p[0],v.z-p[1])<12)){point=p;break;}}
   if(!point)continue;
   const p={id:i+1,name:i?'B':'A',x:point[0],z:point[1],owner:'neutral',progress:0,capturing:null,claimed:false,contested:false};p.visual=c.world.engineering.addSite(p);posts.push(p);
  }
  return{posts,register,available,execute,cancel,tickUnit,tick,modifiers,afterAttack,atRear,supplyPoint:usablePost,state,targetFor,
- status(u){const s=state(u);return{energy:Math.round(s.energy),mode:s.mode&&now()<s.until?s.mode:null,seconds:s.mode?Math.max(0,Math.ceil(s.until-now())):0,job:s.job?{id:s.job.id,seconds:Math.max(0,Math.ceil(s.job.duration-s.job.progress))}:null};},
+ status(u){const s=state(u);return{energy:Math.round(s.energy),mode:s.mode&&now()<s.until?s.mode:null,seconds:s.mode?Math.max(0,Math.ceil(s.until-now())):0,job:s.job?{id:s.job.id,waiting:!!s.job.waiting,seconds:Math.max(0,Math.ceil(s.job.duration-s.job.progress))}:null};},
  dispose(){closed=true;for(const u of c.units)if(u.tactics?.job)cancel(u,'',false);c.world.engineering.reset();}
  };
 }

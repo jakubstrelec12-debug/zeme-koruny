@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {createFieldCommand} from '../field-command.js';
 import {enemyPlan} from '../commander.js';
-const make=(modern=false)=>{let time=0,money=300;const events=[],units=[],works=[],mission={id:'test',rally:[-20,0],urban:modern,friendly:[]},stats={pike:{range:modern?22:2.6},bow:{range:20},gun:{range:12},enemy:{range:3},crossbow:{range:20}};
-const engineering={works,validate:()=>({ok:true}),addWork(x,z){const w={x,z,id:works.length+1,pending:true,active:false,hp:200,maxHP:200};works.push(w);return w;},setProgress(){},completeWork(w){w.active=true;w.pending=false;return true},removeWork(w){w.active=false;w.pending=false},repairWork(w){w.hp=w.maxHP},addSite:()=>({}),updateSite(){},reset(){works.length=0}};
-const world={engineering,lineOfSight:()=>true,route:(x,z,a,b)=>[[a,b]]};const engine=createFieldCommand({mission,world,units,stats,time:()=>time,supplies:()=>money,spend:n=>money>=n?(money-=n,true):false,gain:n=>money=Math.min(300,money+n),event:e=>events.push(e),freePoint:(x,z)=>[x,z],order(u,x,z){engine.cancel(u,'move',false);u.x=x;u.z=z;u.route=[[x,z]];return true;}});
+const make=(modern=false,teleport=true)=>{let time=0,money=300;const events=[],units=[],works=[],mission={id:'test',rally:[-20,0],urban:modern,friendly:[]},stats={pike:{range:modern?22:2.6},bow:{range:20},gun:{range:12},enemy:{range:3},crossbow:{range:20}};
+const engineering={works,validate:()=>({ok:true}),addWork(x,z){const w={x,z,id:works.length+1,pending:true,active:false,hp:200,maxHP:200};works.push(w);return w;},setProgress(){},completeWork(w){if(this.blocked)return false;w.active=true;w.pending=false;return true},removeWork(w){w.active=false;w.pending=false},repairWork(w){w.hp=w.maxHP},addSite:()=>({}),updateSite(){},reset(){works.length=0}};
+const world={engineering,lineOfSight:()=>true,route:(x,z,a,b)=>[[a,b]]};const engine=createFieldCommand({mission,world,units,stats,time:()=>time,supplies:()=>money,spend:n=>money>=n?(money-=n,true):false,gain:n=>money=Math.min(300,money+n),event:e=>events.push(e),freePoint:(x,z)=>[x,z],order(u,x,z){engine.cancel(u,'move',false);if(teleport){u.x=x;u.z=z;}u.route=[[x,z]];return true;}});
 const add=(type='pike',enemy=false,x=-20,z=0)=>{const u={id:units.length+1,type,enemy,x,z,hp:100,maxHP:100,morale:100,ammo:modern?20:null,maxAmmo:20,route:[],hold:false,moving:false,routing:false};units.push(u);engine.register(u);return u;};
 const step=(n,dt=.1)=>{for(let i=0;i<Math.round(n/dt);i++){time+=dt;engine.tick(dt);for(const u of units.filter(u=>!u.enemy&&u.hp>0))engine.tickUnit(u,dt);}};
 return{engine,units,works,stats,world,add,step,get money(){return money},set money(v){money=v},get time(){return time}};};
@@ -22,6 +22,9 @@ return{engine,units,works,stats,world,add,step,get money(){return money},set mon
  const c=make(),u=c.add();assert(!c.engine.execute(u,'build',{x:0,z:0}).ok,'Cannot build remotely');assert.equal(c.money,300);assert(!c.engine.execute(u,'build',{x:NaN,z:0}).ok,'Invalid coordinates cannot debit resources');
  assert(c.engine.execute(u,'build',{x:-22,z:0}).ok);assert.equal(c.money,250);c.step(12.2);assert(c.works[0].active);c.works[0].hp=45;assert(c.engine.execute(u,'repair').ok);c.step(8.2);assert.equal(c.works[0].hp,200);
  c.works.push({active:true},{pending:true});assert(!c.engine.available(u,'build').ok,'Three active/pending works cap');
+}
+{
+ const c=make(false,false),u=c.add('pike',false,-20,-6);assert(c.engine.execute(u,'build',{x:-20,z:0}).ok);u.z=-1.2;c.step(1);assert.equal(c.engine.state(u).job.progress,0,'A builder approaching along a wing must reach the safe middle first');u.z=-.3;c.world.engineering.blocked=true;c.step(12.2);assert(c.engine.state(u).job.waiting,'Blocked completion is explicit instead of a silent stall');assert(!c.works[0].active);c.world.engineering.blocked=false;c.step(.3);assert(c.works[0].active,'Construction resumes once the footprint clears');
 }
 {
  const c=make(),u=c.add();u.hp=20;assert(c.engine.execute(u,'recover').ok);c.add('enemy',true,-19,0);c.step(.1);assert.equal(c.engine.state(u).job,null,'Threat interrupts unsafe work');assert.equal(u.hp,20);assert(c.money<300,'Interrupted work still costs resources');

@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {illustration,billboardRotation,billboardUp} from './illustrated.js?v=0.9.3';
-import {createNavigator} from './navigation.js?v=0.9.3';
+import {illustration,billboardRotation,billboardUp} from './illustrated.js?v=0.9.3r2';
+import {createNavigator} from './navigation.js?v=0.9.3r2';
 // All art is reused from the approved 0.9.3 assets. Only new gameplay objects are added.
 export function createEngineering(c){
  const works=[],sites=[],objects=new Set();let nextId=1;
@@ -13,7 +13,7 @@ export function createEngineering(c){
   if(x< -39||x>39||z< -28||z>28)return{ok:false,reason:'Kryt umísti dál od okraje mapy.'};
   if(works.some(w=>(w.active||w.pending)&&Math.hypot(w.x-x,w.z-z)<8))return{ok:false,reason:'Od jiného polního krytu ponech alespoň 8 m.'};
   const bars=segments(x,z,angle);for(const b of bars)for(const along of [-1.1,0,1.1])for(const across of [-.5,0,.5]){const xx=b.x+Math.cos(angle)*along+Math.sin(angle)*across,zz=b.z-Math.sin(angle)*along+Math.cos(angle)*across;if(!c.walkable(xx,zz))return{ok:false,reason:'Tady je voda, stavba nebo stávající překážka.'};if(Math.abs(c.ground(xx,zz)-c.ground(x,z))>1.25)return{ok:false,reason:'Svah je pro tento polní kryt příliš prudký.'};}
-  if(units.some(u=>u!==builder&&bars.some(b=>nearSegment(u.x,u.z,b,1))))return{ok:false,reason:'Ve staveništi stojí jiný oddíl. Nejprve ho přesuň.'};
+  if(units.some(u=>u!==builder&&(Math.hypot(u.x-x,u.z-z)<2.5||bars.some(b=>nearSegment(u.x,u.z,b,1)))))return{ok:false,reason:'Ve staveništi stojí jiný oddíl. Nejprve ho přesuň.'};
   const origin=points[0]||[x,z],before=points.slice(1).filter(p=>c.route(...origin,...p).length);for(const b of bars)b.active=true;c.defenses.push(...bars);
   try{const route=createNavigator(c.walkable);if(before.some(p=>!route(...origin,...p).length))return{ok:false,reason:'Kryt by přerušil cestu k oddílům nebo cíli mise.'};}
   finally{for(const b of bars)c.defenses.splice(c.defenses.indexOf(b),1);}
