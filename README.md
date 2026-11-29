@@ -1,6 +1,6 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.0.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.1.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
@@ -112,6 +112,14 @@ Základní barevné plochy nahradilo sedm sad lokálních fotografovaných mater
 Počáteční načtení zahrnuje přibližně 2 MB materiálů, které se následně znovu používají ve všech misích. Původ a licence: [ASSETS.md](ASSETS.md). Načítání obrázků má tři pokusy; materiály se načtou před první scénou. Varianta renderovacího cíle respektuje podporu plovoucích formátů GPU. Počet volání a trojúhelníků v diagnostice zahrnuje hlavní scénu, nikoli pouze závěrečný celoobrazovkový průchod.
 
 Ověření: všech dvanáct 3D scén s fotografovanými materiály, všechny polní cíle a původní testy mechanik. Čtyři hlavní operace nadále prošly aktivním dohráním pod palbou. Nativní rendery kontrolují skutečné shadery, fototextury a výstupní obraz; rychlost na fyzickém iPhonu jimi ověřena není.
+
+## Verze 0.9.1 — Sudoměř jako vzor grafiky
+
+Sudoměř má vlastní vizuální profil: čtyři nové materiály povrchu se prolínají podle břehů, vyjetých kolejí, prošlapaných pěšin a prostoru tábora. Vypuštěné dno používá stejný výškový terén jako vojáci, místo samostatné vodorovné desky. Markovec má jemně průhledné mělčiny, pohyblivé odlesky a malé plošné odrazy s omezenou frekvencí aktualizace. Časně jarní pobřeží tvoří vrby, olše, suché rákosí, ostřice a hladké kameny. U chalup jsou výtvarně doplněné pletené ploty a vzdálené zahradní meze.
+
+Čtyři nové atlasy jednotek mají každý čtyři směry a šest fází (klid, čtyři fáze kroku, útok). Baseline nohou je měřena z průhlednosti každého obrázku. Ostatní mise dál používají grafický profil 0.9. Nové objekty Sudoměře jsou dekorace; kolize, pravidla, úkoly i ovládání se nemění. Staré neviditelné modely prostředí v Sudoměři už nekreslí náhradní stíny: stín vrhá skutečný obrázek objektu, doplněný jemným kontaktním stínem. Výrazně se tím snižuje počet vykreslených trojúhelníků.
+
+Ověřeno skutečným GPU renderem všech nových shaderů, náhledy celku / detailu / břehu, průchodností všech dvanácti map a původními testy pravidel a ovládání. Vzhled krajiny je dobová výtvarná interpretace schematické mapy, nikoli přesná rekonstrukce lokality. Porovnání je v `grafika.html`.
 
 ## Verze 0.9 — předrenderovaná historická grafika
 
