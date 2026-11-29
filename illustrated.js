@@ -1,4 +1,4 @@
-import {directionalAtlases} from './visual-profiles.js?v=0.9.4';
+import {directionalAtlases} from './visual-profiles.js?v=0.9.5';
 import * as THREE from './vendor/three.module.js';
 const atlases=new Map();
 const specialLayouts={'fortress':[3,2],...Object.fromEntries(directionalAtlases.map(name=>[name,[6,4]])),'winter-surfaces':[2,2],'sudomer-surfaces':[2,2],'sudomer-banks':[3,3],'sudomer-pike':[6,4],'sudomer-bow':[6,4],'sudomer-gun':[6,4],'sudomer-knight':[6,4]};

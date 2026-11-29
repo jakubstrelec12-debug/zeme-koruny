@@ -1,5 +1,5 @@
-import {buildingRules,buildingName,inside} from './fortifications.js?v=0.9.4';
-import {present} from './tactics.js?v=0.9.4';
+import {buildingRules,buildingName,inside} from './fortifications.js?v=0.9.5';
+import {present} from './tactics.js?v=0.9.5';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),limit=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const commandRules={strike:{energy:35,cooldown:26},cover:{energy:25,cooldown:30},regroup:{cost:10,duration:6},recover:{cost:35,duration:10},build:{cost:50,duration:12},repair:{cost:25,duration:8}};
 export function createFieldCommand(c){
@@ -40,7 +40,7 @@ export function createFieldCommand(c){
   if(!beginConstruction(u,jobs[0])){for(const j of jobs)c.world.engineering.removeWork(j.work);return{ok:false,reason:'K vnějšímu okraji staveniště nevede cesta.'};}
   c.spend(cost);s.queue=jobs.slice(1);c.event('Zadána stavba: '+jobs.length+' úseků / budov · '+cost+' ◈. Oddíl je postaví postupně.');return{ok:true};
  }
- function execute(u,id,point=null){const permission=available(u,id);if(!permission.ok)return permission;const s=state(u),rule=commandRules[id];
+ function execute(u,id,point=null){if(id==='repair'&&point?.work&&(!point.work.active||point.work.hp>=point.work.maxHP||dist(u,point.work)>=7))return{ok:false,reason:'Poškozená stavba musí být do 7 m od oddílu.'};const permission=available(u,id);if(!permission.ok)return permission;const s=state(u),rule=commandRules[id];
   if(id==='strike'||id==='cover'){
    const ranged=c.stats[u.type].range>4,target=targetFor(u);if(id==='strike'&&!ranged&&!c.order(u,target.x,target.z,target,true))return{ok:false,reason:'K cíli nevede cesta.'};
    s.energy-=rule.energy;s.cooldowns[id]=now()+rule.cooldown;s.mode=id==='strike'?(ranged?'volley':'charge'):(ranged?'suppress':'guard');s.until=now()+(id==='strike'?8:ranged?9:12);
@@ -55,7 +55,7 @@ export function createFieldCommand(c){
    work=c.world.engineering.addWork(point.x,point.z,Math.PI/2,c.mission.urban?'barricade':'earthwork');
   }
   if(!c.spend(rule.cost)){if(work)c.world.engineering.removeWork(work);return{ok:false,reason:'Chybí zásoby.'};}
-  const target=id==='repair'?repairTarget(u):null;
+  const target=id==='repair'?(point?.work||repairTarget(u)):null;
   if(id!=='build'){u.route=[];u.hold=true;}u.target=null;u.structure=null;
   s.job={id,cost:rule.cost,duration:rule.duration,progress:0,x:point?.x??u.x,z:point?.z??u.z,work,target};
   c.event({regroup:'Oddíl se přeskupuje a odpočívá.',recover:'Probíhá ošetření a doplnění oddílu.',build:'Oddíl připravuje polní kryt. Průchod uprostřed zůstane volný.',repair:'Oddíl opravuje polní kryt.'}[id]);return{ok:true};

@@ -1,8 +1,18 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.4.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.5.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
+
+## Jednodušší ovládání na mobilu (0.9.5)
+
+- Krátké klepnutí vybírá oddíl nebo zadává rozkaz. Tažení jedním prstem posouvá mapu, dva prsty mění přiblížení. Po přiblížení ani po tažení se nesmí vydat nechtěný rozkaz. Tlačítko **Vojsko** vrací pohled k armádě.
+- Spodní panel nabízí **Přesun, Útok, Držet, Ústup**. Další taktika, odpočinek, ošetření, formace a polní kryt jsou pod **••• u názvu oddílu**. Hlavní volby jsou **Armáda, Stavět, Nabídka**. Posily, kronika, malá mapa a pauza jsou v Nabídce.
+- **Stavět** otevře malý panel nad mapou a zastaví čas. Vyber typ, klepni na místo (u zdi na začátek a konec) a potvrď **✓ Postavit**. Půdorys i průhledný objem ukazují plán. Cena se strhne až při potvrzení. Hra sama vybere volný bojeschopný oddíl bez aktivního přesunu, mimo blízkého nepřítele. Pokud takový oddíl není, řekne proč. Křížek plán zahodí bez útraty.
+- Klepnutí na budovu otevře její vlastní panel. V kasárnách se cvičí přímo třemi tlačítky a fronta má zbývající čas. **Opravit** pošle volný oddíl k právě zvolené stavbě; 25 zásob se strhne při zahájení práce. Nový rozkaz cestu k opravě zruší. Další možnosti umožní zrušit výcvik či potvrdit rozebrání stavby.
+- V menu je **Naučit se ovládání**: bezpečný průvodce na volném bojišti bez automatických útoků. Hráč vybere oddíl, zadá přesun a skutečně dokončí první opevnění. Průvodce lze kdykoli zavřít.
+
+Mobilní rozhraní se zapíná na dotykových zařízeních a v oknech užších než 900 px. Široká obrazovka s myší zachovává původní ovládání. Testováno skutečným během herních pravidel a dotykovými pointer událostmi při rozměrech 393×852 a 852×393; fyzický iPhone a Safari tím ověřené nejsou.
 
 ## Opevnění a vlastní základna (0.9.4)
 
@@ -84,7 +94,7 @@ Potom otevři http://localhost:8080. Není třeba sestavení, účet ani API kl�
 
 ## Historické podklady a omezení
 
-Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické, nikoliv geodetické rekonstrukce. Počty jednotek, časování, zásoby a cíle představují herní zpracování. Hra netvrdí, že přesně zachycuje rozmístění vojáků nebo vzhled každé stavby. Grafika ještě nedosahuje detailů původního realistického konceptu. Zatím bez budování základny nebo ukládání rozehrané mise.
+Viz [HISTORIE.md](HISTORIE.md) a zdroje v herní kronice. Mapy jsou schematické, nikoliv geodetické rekonstrukce. Počty jednotek, časování, zásoby a cíle představují herní zpracování. Hra netvrdí, že přesně zachycuje rozmístění vojáků nebo vzhled každé stavby. Grafika ještě nedosahuje detailů původního realistického konceptu. Rozehranou misi zatím nelze uložit; budování základny je dostupné od verze 0.9.4.
 
 ## Ověření
 
@@ -99,6 +109,8 @@ node tests/eras.mjs
 node tests/field-orders.mjs
 node tests/navigation.mjs
 node tests/battle-input.mjs
+node tests/mobile-controls.mjs
+node tests/fortifications.mjs
 ```
 
 ## Licence

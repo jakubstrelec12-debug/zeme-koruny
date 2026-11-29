@@ -1,4 +1,4 @@
-import {buildingRules} from './fortifications.js?v=0.9.4';
+import {buildingRules} from './fortifications.js?v=0.9.5';
 export function createBaseManagement(c){
  const trainingCost=65,trainingTime=20;
  const active=()=>c.world.engineering.works.filter(w=>w.active&&buildingRules[w.type]);

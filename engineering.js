@@ -1,8 +1,8 @@
-import {surfaceMaterial} from './visuals.js?v=0.9.4';
-import {buildingRules,footprint,inside} from './fortifications.js?v=0.9.4';
+import {surfaceMaterial} from './visuals.js?v=0.9.5';
+import {buildingRules,footprint,inside} from './fortifications.js?v=0.9.5';
 import * as THREE from './vendor/three.module.js';
-import {illustration,billboardRotation,billboardUp} from './illustrated.js?v=0.9.4';
-import {createNavigator} from './navigation.js?v=0.9.4';
+import {illustration,billboardRotation,billboardUp} from './illustrated.js?v=0.9.5';
+import {createNavigator} from './navigation.js?v=0.9.5';
 // Existing illustration style is preserved; continuous walls use matching timber and masonry geometry.
 export function createEngineering(c){
  const works=[],sites=[],objects=new Set();let nextId=1;
