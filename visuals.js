@@ -1,4 +1,4 @@
-import {loadIllustrations} from './illustrated.js?v=0.9.2';
+import {loadIllustrations} from './illustrated.js?v=0.9.3';
 import * as THREE from './vendor/three.module.js';
 // Local CC0 photographed surfaces. Never depend on a third-party host during play.
 export const surfaceNames=['leafy_grass','brown_mud_03','forest_ground_04','plastered_wall','rocky_terrain_02','roof_tiles_14','cobblestone_floor_01'];

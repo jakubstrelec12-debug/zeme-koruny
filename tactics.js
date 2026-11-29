@@ -13,8 +13,8 @@ export function coverBetween(a,b,defenses){
  if(da*db>0||Math.abs(da-db)<.001)continue;
  const t=da/(da-db),x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
  if(Math.abs((x-c.x)*dx+(z-c.z)*dz)<=c.length/2+.2&&Math.abs(db)<6){
- const factor=c.type==='wagon'?.48:c.type==='srub'?.38:.66;
- if(factor<result.ranged)result={ranged:factor,melee:c.type==='wagon'?.78:.87,label:c.type==='wagon'?'Za vozovou hradbou':c.type==='srub'?'Za srubem':'Za valem'};
+ const factor=c.type==='wagon'?.48:c.type==='srub'?.38:c.type==='field'?.58:.66;
+ if(factor<result.ranged)result={ranged:factor,melee:c.type==='wagon'?.78:.87,label:c.label||(c.type==='wagon'?'Za vozovou hradbou':c.type==='srub'?'Za srubem':'Za valem')};
  }}return result;
 }
 export function combatModifiers(a,b,ground,cover){

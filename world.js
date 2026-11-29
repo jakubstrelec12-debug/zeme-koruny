@@ -1,8 +1,9 @@
-import {createBattleTerrain,createSudomerWater,addContactShadows,enhanceCityGround} from './battlefield-visuals.js?v=0.9.2';
-import {illustration,shadowProxy,billboardRotation,billboardUp} from './illustrated.js?v=0.9.2';
-import {surfaceMaterial} from './visuals.js?v=0.9.2';
+import {createEngineering} from './engineering.js?v=0.9.3';
+import {createBattleTerrain,createSudomerWater,addContactShadows,enhanceCityGround} from './battlefield-visuals.js?v=0.9.3';
+import {illustration,shadowProxy,billboardRotation,billboardUp} from './illustrated.js?v=0.9.3';
+import {surfaceMaterial} from './visuals.js?v=0.9.3';
 import * as THREE from './vendor/three.module.js';
-import {createNavigator} from './navigation.js?v=0.9.2';
+import {createNavigator} from './navigation.js?v=0.9.3';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function createWorld(scene,mission,mobile=false){
  let seed=1420+mission.id.length*197;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},rr=(a,b)=>a+rand()*(b-a);
@@ -175,6 +176,7 @@ float wave=sin(waterWorld.x*3.4+waterWorld.z*6.2+waterClock*.8)*sin(waterWorld.x
  function damageStructure(id,amount){const s=structures.find(s=>s.id===id);if(!s||s.hp<=0)return false;s.hp=Math.max(0,s.hp-amount);if(s.hp===0){s.barrier.active=false;navigator=createNavigator(walkable);return true}return false}
  function markStock(i){const f=stockFlags[i];if(f){f.material=own(f.material.clone());f.material.color.set('#9daa68');}}
 
- function dispose(){pondVisual?.dispose();scene.remove(root);root.traverse(o=>{if(o.isInstancedMesh)o.dispose()});for(const r of resources)r.dispose();}
- return {root,terrain,lineOfSight,ground,traversable,walkable,slow,route,obstacles,defenses,zones,water,structures,landmarks,damageStructure,markStock,update,dispose,smokeTex};
+ const engineering=createEngineering({root,ground,walkable,route,defenses,obstacles,rebuild(){navigator=createNavigator(walkable);}});
+ function dispose(){engineering.reset();pondVisual?.dispose();scene.remove(root);root.traverse(o=>{if(o.isInstancedMesh)o.dispose()});for(const r of resources)r.dispose();}
+ return {engineering,root,terrain,lineOfSight,ground,traversable,walkable,slow,route,obstacles,defenses,zones,water,structures,landmarks,damageStructure,markStock,update,dispose,smokeTex};
 }

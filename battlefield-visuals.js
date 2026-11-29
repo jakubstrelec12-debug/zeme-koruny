@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {atlasTexture} from './illustrated.js?v=0.9.2';
+import {atlasTexture} from './illustrated.js?v=0.9.3';
 
 // These coordinates follow the existing schematic battlefield. They never alter navigation.
 const ponds=[new THREE.Vector4(1,-20,29,13),new THREE.Vector4(3,20,28,13)];

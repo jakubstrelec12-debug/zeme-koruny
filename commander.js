@@ -1,4 +1,4 @@
-import {present,coverBetween} from './tactics.js?v=0.9.2';
+import {present,coverBetween} from './tactics.js?v=0.9.3';
 const ranged=u=>u.ranged??['crossbow','bow','gun'].includes(u.type),distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function enemyPlan(u,c){
  const players=c.units.filter(v=>!v.enemy&&present(v)&&!v.evacuated),allies=c.units.filter(v=>v!==u&&v.enemy&&present(v)&&!v.routing);
@@ -6,6 +6,11 @@ export function enemyPlan(u,c){
  const visible=players.filter(v=>distance(v,u)<(u.task==='guard'?23:30));
  if(!visible.length){if(u.task==='guard')return{kind:'hold',reason:'Střeží postavení'};return{kind:'move',point:u.goal,reason:u.task==='scout'?'Průzkum přístupu':'Postup k cíli'};}
  const scored=visible.map(t=>{let score=30-distance(u,t)+(100-t.morale)*.08;if(u.type==='knight'){if(ranged(t))score+=20;if(t.type==='pike'&&t.hold&&t.bracing!==false)score-=30;if(c.slow(t.x,t.z)<.7)score-=14;}if(ranged(u)&&t.type==='pike')score+=3;return{t,score}}).sort((a,b)=>b.score-a.score);const target=scored[0].t,d=distance(u,target),reach=c.stats[u.type].range;
+ const work=(c.works||[]).filter(w=>w.active&&w.hp>0&&(!c.lineOfSight||c.lineOfSight(u,w))&&distance(u,w)<Math.max(8,reach+1)).find(w=>coverBetween(u,target,w.bars).ranged<1);
+ if(work&&!visible.some(v=>distance(v,u)<4))return{kind:'breach',work,reason:'Nepřítel rozbíjí předsunutý polní kryt'};
+ const supply=(c.posts||[]).find(p=>p.owner==='player'&&distance(u,p)<24);
+ if(supply&&u.id%4===0&&u.task!=='guard'&&u.task!=='raidGoal'&&!visible.some(v=>distance(v,u)<8))return distance(u,supply)>3?{kind:'move',point:[supply.x,supply.z],reason:'Lehký oddíl napadá skladiště'}:{kind:'hold',reason:'Lehký oddíl zajišťuje skladiště'};
+
  if(ranged(u)){
   const front=allies.filter(v=>!ranged(v)&&v.type!=='knight').sort((a,b)=>distance(a,target)-distance(b,target))[0];
   const close=visible.find(v=>distance(v,u)<4.8&&!v.routing);

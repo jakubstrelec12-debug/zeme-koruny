@@ -1,6 +1,6 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.2.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.3.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
@@ -112,6 +112,26 @@ Základní barevné plochy nahradilo sedm sad lokálních fotografovaných mater
 Počáteční načtení zahrnuje přibližně 2 MB materiálů, které se následně znovu používají ve všech misích. Původ a licence: [ASSETS.md](ASSETS.md). Načítání obrázků má tři pokusy; materiály se načtou před první scénou. Varianta renderovacího cíle respektuje podporu plovoucích formátů GPU. Počet volání a trojúhelníků v diagnostice zahrnuje hlavní scénu, nikoli pouze závěrečný celoobrazovkový průchod.
 
 Ověření: všech dvanáct 3D scén s fotografovanými materiály, všechny polní cíle a původní testy mechanik. Čtyři hlavní operace nadále prošly aktivním dohráním pod palbou. Nativní rendery kontrolují skutečné shadery, fototextury a výstupní obraz; rychlost na fyzickém iPhonu jimi ověřena není.
+
+## Verze 0.9.3 — aktivní taktika, obrana a zásobování
+
+Tlačítko **Rozkazy** otevírá během bitvy přehled možností vybraného oddílu. Plánování bitvu pozastaví. Původní rozkazy přesunu, držení, formací, ústupu a posil zůstávají dostupné. Výtvarné podklady a podoba existujících map zůstávají z verze 0.9.2; nové herní objekty používají stejné schválené atlasy.
+
+- **Zteč** u pěchoty na blízko: 8 s, pohyb ×1,35, útok ×1,3, utržené zásahy ×1,18. Stojí 35 výdrže, obnova 26 s. Vyžaduje nepřítele do 18 m a průchozí cestu.
+- **Soustředěná salva** u střelců: příští salva do 8 s má útok ×1,6 a větší morální otřes. V roce 1945 spotřebuje dvě běžné salvy munice. Stejná cena a obnova jako zteč; nepřeskakuje nabíjení.
+- **Semknout obranu** u pěchoty: 12 s, při stání utržené zásahy ×0,62, vlastní útok ×0,8 a pohyb ×0,65. Stojí 25 výdrže, obnova 30 s.
+- **Krycí palba** u střelců: 9 s, zásahy ×0,65, ale s větším morálním otřesem. Zasaženého protivníka na 3 s zpomalí na 72 % rychlosti a sníží jeho útok na 85 %. Cena 25 výdrže, obnova 30 s.
+- **Přeskupení**: 10 zásob a 6 s práce mimo nepřítele, obnoví 40 morálky a 55 výdrže.
+- **Ošetření a doplnění**: 35 zásob a 10 s v týlu nebo u vlastního nenapadeného skladiště, obnoví 30 % maximálního stavu, 25 morálky, 35 výdrže a munici.
+- **Polní kryt / barikáda**: 50 zásob a 12 s práce, umístění do 8 m od oddílu. Dvě chráněná křídla a průchozí střed; nejvýše tři aktivní nebo rozestavěné kryty. Střelce je nutné postavit za křídlo, otevřený průchod nekryje. Kryt má 200 výdrže a protivník ho může ostřelovat a zničit. Oprava stojí 25 zásob a 8 s práce v blízkosti.
+
+Každá mapa má dvě dosažitelná **skladiště A a B**. Zajištění trvá 9 s v okruhu bodu bez nepřítele. První vlastní obsazení dá jednou 35 zásob; následně místo produkuje 0,45 zásoby/s, pokud ho nepřítel nenapadá. Opakované dobývání první odměnu neopakuje. Skladiště umožňuje předsunuté doplňování, v roce 1945 také zásobování municí. Nepřítel může bod obsadit, zastavit příjem a obnovovat zde morálku. Vybrané lehké oddíly se pokoušejí vlastní skladiště napadat.
+
+Výdrž se obnovuje především při klidu, rychleji u vlastního zajištěného skladiště. Útočný a obranný režim se nesčítají. Stavba a ostatní práce blokují boj oddílu; při přiblížení nepřítele nebo zásahu se přeruší. Přesun práci zruší. Vrací se pouze 60 % dosud neodpracované části ceny, nikoli celá cena. Žádné práce ani časové režimy nepokračují během pauzy.
+
+Stavba ověřuje vodu, původní překážky, sklon, jiné oddíly i zachování dosud dostupných cest k jednotkám a cílům. Dokončené kryty skutečně mění průchodnost; jejich zničení ji znovu otevře. Jsou oddělené od povinné brány u Mladé Vožice, takže zničení polního krytu nemůže přeskočit její úkol. Umělá inteligence rozpoznává novou ochranu a může místo střelby do krytého oddílu ničit samotný kryt.
+
+Ověřeno jednotkovými testy a skutečným během hry: nabídka rozkazů, umístění stavby klepnutím, neplatné umístění bez stržení ceny, dokončení s přesunem, zachovaný průchod, nepřátelská palba do krytu, oprava, zničení a přepočet cest, zajištění skladu a skutečné doplňování, spotřeba munice a větší zásah ze salvy, dostupnost dvou míst ve všech dvanácti mapách a původní regresní scénář nečinného střeleckého oddílu. Stavební a zdravotnické časy jsou herní zkratky, nikoli historické rekonstrukce skutečného průběhu prací.
 
 ## Verze 0.9.2 — grafický standard v celé kampani
 
