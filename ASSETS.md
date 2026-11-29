@@ -27,3 +27,14 @@ Nové soubory v `assets/illustrated/` vznikly vestavěným OpenAI Image Generati
 - `sudomer-pike.webp`, `sudomer-bow.webp`, `sudomer-gun.webp`, `sudomer-knight.webp`: každý 6 × 4 polí. Čtyři směry (čelní pravý, zadní pravý, zadní levý, čelní levý), v každém směru klid, čtyři fáze kroku a útok. Husitský pěšák s halapartnou, kušník, střelec s ranou ručnicí a královský jezdec na kaštanovém koni. Bez kopírování grafiky jiné hry. Modré odění nepřátelské pěchoty je vykreslené shaderem z původního atlasu.
 
 Přesné paty animačních polí jsou v `unit-frames.js`. Podklady jsou výtvarné interpretace, nikoli archeologická rekonstrukce konkrétního vojáka či porostu.
+
+## Rozšíření celé kampaně 0.9.2
+
+Vestavěný OpenAI Image Generation vytvořil devět dalších atlasů (6 × 4 polí) a zimní povrchy (2 × 2). PNG originály byly převedeny do WebP s kvalitou 88, průhlednost u postav zachována. Jde o vlastní výtvarné interpretace, bez grafiky převzaté z jiných her.
+
+- `pikeShot-pike.webp`, `pikeShot-musket.webp`: pikenýr v kyrysu a mušketýr s doutnákovou mušketou, 17. století. Barva odění protistrany je změněná pouze vykreslovacím shaderem.
+- `rifles-austrian.webp`, `rifles-jager.webp`, `rifles-prussian.webp`: bílá rakouská řadová uniforma, šedozelený myslivec s kloboukem a pruská tmavomodrá pěchota s přilbou s hrotem.
+- `modern-civilian.webp`, `modern-smg.webp`, `modern-german.webp`, `modern-german-smg.webp`: civilní povstalec a vojenský pěšák roku 1945, každá strana má oddělené pušky a samopaly. Bez nacistických symbolů.
+- `winter-surfaces.webp`: zimní tráva se sněhem, udusaný sníh, tající hlína a ojíněná půda.
+
+Společné zadání postav: realistický předrenderovaný atlas 1536 × 1024, přesně šest sloupců a čtyři řady; skutečná průhlednost; tentýž člověk a výstroj; čtyři směry (čelní pravý, zadní pravý, zadní levý, čelní levý); klid, čtyři různé fáze kroku a útok; celé tělo a zbraň v každém poli; jednotné denní světlo zleva shora. Celá znění výrobních zadání jsou v `assets/illustrated/production-092.json`.

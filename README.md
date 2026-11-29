@@ -1,6 +1,6 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.1.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.2.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
 
@@ -112,6 +112,14 @@ Základní barevné plochy nahradilo sedm sad lokálních fotografovaných mater
 Počáteční načtení zahrnuje přibližně 2 MB materiálů, které se následně znovu používají ve všech misích. Původ a licence: [ASSETS.md](ASSETS.md). Načítání obrázků má tři pokusy; materiály se načtou před první scénou. Varianta renderovacího cíle respektuje podporu plovoucích formátů GPU. Počet volání a trojúhelníků v diagnostice zahrnuje hlavní scénu, nikoli pouze závěrečný celoobrazovkový průchod.
 
 Ověření: všech dvanáct 3D scén s fotografovanými materiály, všechny polní cíle a původní testy mechanik. Čtyři hlavní operace nadále prošly aktivním dohráním pod palbou. Nativní rendery kontrolují skutečné shadery, fototextury a výstupní obraz; rychlost na fyzickém iPhonu jimi ověřena není.
+
+## Verze 0.9.2 — grafický standard v celé kampani
+
+Grafika ze Sudoměře je rozšířená do všech dvanácti misí. Venkov má prolínané povrchy, zachovaný travnatý pás mezi vyjetými kolejemi, opotřebení kolem staveb a postavení, správně zasazené kontaktní stíny a stíny skutečných obrazových objektů. Letní, podzimní a časně jarní mapy používají odlišné palety a porosty. Zimní Kutná Hora má vlastní atlas sněhu, udusaného sněhu, tající půdy a ojíněného dna. Praha zůstává městským bojištěm: fotografovaná dlažba má jemnější reliéf, prach u budov a stopy provozu. Neviditelné pomocné modely prostředí nekreslí náhradní stíny.
+
+Všechny skutečně používané role ve všech obdobích mají čtyři samostatné směry a šest fází. Nové atlasy zahrnují pikenýra a mušketýra 17. století, rakouskou řadovou pěchotu a myslivce, pruskou pěchotu a civilní i vojenské jednotky roku 1945 s odlišenými puškami a samopaly. Zobrazení je stále předrenderované 2.5D. Staré grafické podklady zůstávají v projektu jako záloha pro nevyužité role; živá kampaň nepoužívá jejich zrcadlené dvousměrové animace.
+
+Kontrola: skutečné GPU rendery všech dvanácti map a střeleckých/pochodových póz ze všech období, testy zbraní a kompletnosti animačních polí, původní testy velení. Porovnání s 0.9.1 potvrdilo shodné kolize, obrany, výšky, průchodnost, zpomalování i trasy ke všem úkolům ve všech mapách. Pravidla, mise, statistiky a ovládání zůstaly stejné. Galerie skutečných záběrů celé kampaně je v `grafika.html`.
 
 ## Verze 0.9.1 — Sudoměř jako vzor grafiky
 
