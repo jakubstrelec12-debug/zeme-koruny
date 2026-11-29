@@ -1,4 +1,5 @@
-import {present} from './tactics.js?v=0.9.3r2';
+import {buildingRules,buildingName,inside} from './fortifications.js?v=0.9.4';
+import {present} from './tactics.js?v=0.9.4';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),limit=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const commandRules={strike:{energy:35,cooldown:26},cover:{energy:25,cooldown:30},regroup:{cost:10,duration:6},recover:{cost:35,duration:10},build:{cost:50,duration:12},repair:{cost:25,duration:8}};
 export function createFieldCommand(c){
@@ -6,7 +7,8 @@ export function createFieldCommand(c){
  const alive=()=>c.units.filter(present),foes=u=>alive().filter(v=>v.enemy!==u.enemy&&!v.routing),danger=(u,r=12)=>foes(u).some(v=>dist(v,u)<r),now=()=>c.time();
  const state=u=>u.tactics||(u.tactics={energy:100,mode:null,until:0,cooldowns:{strike:0,cover:0},job:null,suppressedUntil:0});
  function usablePost(u){return posts.find(p=>p.owner===(u.enemy?'enemy':'player')&&!p.contested&&dist(p,u)<5&&!danger(u,12));}
- const atRear=u=>Math.hypot(u.x-c.mission.rally[0],u.z-c.mission.rally[1])<8||!!usablePost(u);
+ function warehouse(u){return c.world.engineering.works.find(w=>w.active&&w.type==='warehouse'&&dist(w,u)<7&&!danger(u));}
+ const atRear=u=>!!warehouse(u)||Math.hypot(u.x-c.mission.rally[0],u.z-c.mission.rally[1])<8||!!usablePost(u);
  function targetFor(u){const reach=c.stats[u.type].range>4?c.stats[u.type].range:18;const list=foes(u).filter(v=>!v.routing&&dist(v,u)<=reach&&c.world.lineOfSight(u,v));return list.includes(u.target)?u.target:list.sort((a,b)=>dist(a,u)-dist(b,u))[0];}
  function repairTarget(u){return c.world.engineering.works.filter(w=>w.active&&w.hp<w.maxHP&&dist(w,u)<7).sort((a,b)=>dist(a,u)-dist(b,u))[0];}
  function available(u,id){
@@ -21,11 +23,23 @@ export function createFieldCommand(c){
   if(id==='regroup'&&u.morale>=99&&s.energy>=95)return{ok:false,reason:'Oddíl má plnou výdrž i morálku.'};
   if(id==='recover'&&!atRear(u))return{ok:false,reason:'Doplňování je možné u záloh nebo vlastního skladiště.'};
   if(id==='recover'&&u.hp>=u.maxHP&&u.morale>=95&&(u.ammo===null||u.ammo===u.maxAmmo))return{ok:false,reason:'Oddíl je v plném stavu.'};
-  if(id==='build'&&c.world.engineering.works.filter(w=>w.active||w.pending).length>=3)return{ok:false,reason:'Současně můžeš mít nejvýše tři polní kryty.'};
+  if(id==='build'&&c.world.engineering.works.filter(w=>(w.active||w.pending)&&!buildingRules[w.type]).length>=3)return{ok:false,reason:'Současně můžeš mít nejvýše tři polní kryty.'};
   if(id==='repair'&&!repairTarget(u))return{ok:false,reason:'Přesuň se do 7 m od poškozeného polního krytu.'};
   return{ok:true,reason:rule.cost?rule.cost+' ◈ · '+rule.duration+' s':rule.energy+' výdrže · obnova '+rule.cooldown+' s'};
  }
- function cancel(u,reason='Práce zrušena',notify=true){const s=state(u),j=s.job;if(!j)return false;const fraction=1-Math.min(1,j.progress/j.duration),refund=Math.floor(j.cost*fraction*.6);if(j.work)c.world.engineering.removeWork(j.work);s.job=null;if(refund)c.gain(refund);if(notify)c.event(reason+(refund?' · vráceno '+refund+' ◈.':'.'));return true;}
+ function cancel(u,reason='Práce zrušena',notify=true){const s=state(u),j=s.job;if(!j)return false;const fraction=1-Math.min(1,j.progress/j.duration),refund=Math.floor(j.cost*fraction*.6);if(j.work)c.world.engineering.removeWork(j.work);for(const q of s.queue||[]){c.world.engineering.removeWork(q.work);c.gain(Math.floor(q.cost*.6));}s.queue=[];s.job=null;if(refund)c.gain(refund);if(notify)c.event(reason+(refund?' · vráceno '+refund+' ◈.':'.'));return true;}
+
+ function buildSpot(u,w){const b=w.bars[0],candidates=[];for(const side of [-1,1])for(const along of [0,-b.length/2-1,b.length/2+1]){const across=side*(b.depth/2+1.1),x=w.x+Math.cos(b.angle)*along+Math.sin(b.angle)*across,z=w.z-Math.sin(b.angle)*along+Math.cos(b.angle)*across;candidates.push({x,z});}return candidates.sort((a,b)=>dist(a,u)-dist(b,u)).find(p=>c.world.walkable(p.x,p.z)&&c.world.route(u.x,u.z,p.x,p.z).length);}
+ function beginConstruction(u,j){const spot=buildSpot(u,j.work);if(!spot||!c.order(u,spot.x,spot.z,null,true))return false;j.x=spot.x;j.z=spot.z;state(u).job=j;return true;}
+ function construct(u,plans){
+  if(!u||u.enemy||!present(u)||u.routing)return{ok:false,reason:'Vyber bojeschopný vlastní oddíl.'};
+  const s=state(u);if(s.job)return{ok:false,reason:'Oddíl už pracuje. Dokonči nebo zruš jeho práci.'};if(danger(u))return{ok:false,reason:'Nejprve se vzdal od nepřítele alespoň 12 m.'};
+  const points=[c.mission.rally,...c.units.filter(v=>!v.enemy&&present(v)).map(v=>[v.x,v.z]),...(c.protectedPoints?.()||[])],check=c.world.engineering.validatePlan(plans,points,c.units.filter(present),u);if(!check.ok)return check;
+  const cost=plans.reduce((n,p)=>n+buildingRules[p.type].cost,0);if(c.supplies()<cost)return{ok:false,reason:'Plán stojí '+cost+' ◈. Chybí zásoby.'};
+  const jobs=plans.map(p=>{const r=buildingRules[p.type];return{id:'build',cost:r.cost,duration:r.duration,progress:0,construction:true,label:buildingName(p.type,c.mission.era),work:c.world.engineering.addBuilding(p,c.mission.era)};});
+  if(!beginConstruction(u,jobs[0])){for(const j of jobs)c.world.engineering.removeWork(j.work);return{ok:false,reason:'K vnějšímu okraji staveniště nevede cesta.'};}
+  c.spend(cost);s.queue=jobs.slice(1);c.event('Zadána stavba: '+jobs.length+' úseků / budov · '+cost+' ◈. Oddíl je postaví postupně.');return{ok:true};
+ }
  function execute(u,id,point=null){const permission=available(u,id);if(!permission.ok)return permission;const s=state(u),rule=commandRules[id];
   if(id==='strike'||id==='cover'){
    const ranged=c.stats[u.type].range>4,target=targetFor(u);if(id==='strike'&&!ranged&&!c.order(u,target.x,target.z,target,true))return{ok:false,reason:'K cíli nevede cesta.'};
@@ -58,10 +72,10 @@ export function createFieldCommand(c){
   if(j.progress<j.duration)return true;
   if(j.id==='build'){
    if(!c.world.engineering.completeWork(j.work,c.units.filter(present))){j.progress=j.duration-.1;j.waiting=true;if(!j.warned){j.warned=true;c.event('Stavba čeká: odveď oddíl z budovaného křídla.');}return true;}
-   c.event('Polní kryt dokončen · střelci za ním mají ochranu.');
+   c.event(j.construction?j.label+' dokončeno.':'Polní kryt dokončen · střelci za ním mají ochranu.');
   }else if(j.id==='repair'){if(j.target?.active)c.world.engineering.repairWork(j.target);c.event('Polní kryt opraven.');}
   else{u.morale=Math.min(100,u.morale+(j.id==='regroup'?40:25));s.energy=Math.min(100,s.energy+(j.id==='regroup'?55:35));if(j.id==='recover'){u.hp=Math.min(u.maxHP,u.hp+u.maxHP*.3);if(u.ammo!==null)u.ammo=u.maxAmmo;}c.event(j.id==='regroup'?'Oddíl znovu nabral síly a odvahu.':'Oddíl ošetřen a doplněn.');}
-  s.job=null;return true;
+  s.job=null;if(s.queue?.length){const next=s.queue.shift(),remaining=s.queue;s.queue=[];if(beginConstruction(u,next))s.queue=remaining;else{c.world.engineering.removeWork(next.work);c.gain(Math.floor(next.cost*.6));for(const q of remaining){c.world.engineering.removeWork(q.work);c.gain(Math.floor(q.cost*.6));}c.event('Další stavba je nedostupná. Uvolni cestu a zadej ji znovu.');}}return true;
  }
  function modifiers(u){const s=state(u),active=s.mode&&now()<s.until;return{speed:(s.suppressedUntil>now()?.72:1)*(active&&s.mode==='charge'?1.35:active&&s.mode==='guard'?.65:1),damage:(s.suppressedUntil>now()?.85:1)*(active&&s.mode==='volley'?1.6:active&&s.mode==='charge'?1.3:active&&s.mode==='suppress'?.65:active&&s.mode==='guard'?.8:1),incoming:active&&s.mode==='guard'&&!u.moving?.62:active&&s.mode==='charge'?1.18:1,shock:active&&s.mode==='volley'?8:active&&s.mode==='suppress'?7:0,ammo:active&&s.mode==='volley'?2:1};}
  function afterAttack(a,b){const s=state(a);if(s.mode==='suppress'&&now()<s.until)state(b).suppressedUntil=now()+3;if(s.mode==='volley')s.mode=null;}
@@ -80,8 +94,8 @@ export function createFieldCommand(c){
   if(!point)continue;
   const p={id:i+1,name:i?'B':'A',x:point[0],z:point[1],owner:'neutral',progress:0,capturing:null,claimed:false,contested:false};p.visual=c.world.engineering.addSite(p);posts.push(p);
  }
- return{posts,register,available,execute,cancel,tickUnit,tick,modifiers,afterAttack,atRear,supplyPoint:usablePost,state,targetFor,
- status(u){const s=state(u);return{energy:Math.round(s.energy),mode:s.mode&&now()<s.until?s.mode:null,seconds:s.mode?Math.max(0,Math.ceil(s.until-now())):0,job:s.job?{id:s.job.id,waiting:!!s.job.waiting,seconds:Math.max(0,Math.ceil(s.job.duration-s.job.progress))}:null};},
+ return{posts,register,available,construct,execute,cancel,tickUnit,tick,modifiers,afterAttack,atRear,supplyPoint:u=>usablePost(u)||warehouse(u),state,targetFor,
+ status(u){const s=state(u);return{energy:Math.round(s.energy),mode:s.mode&&now()<s.until?s.mode:null,seconds:s.mode?Math.max(0,Math.ceil(s.until-now())):0,job:s.job?{id:s.job.id,label:s.job.label,queued:s.queue?.length||0,waiting:!!s.job.waiting,seconds:Math.max(0,Math.ceil(s.job.duration-s.job.progress))}:null};},
  dispose(){closed=true;for(const u of c.units)if(u.tactics?.job)cancel(u,'',false);c.world.engineering.reset();}
  };
 }

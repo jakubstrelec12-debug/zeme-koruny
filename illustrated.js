@@ -1,7 +1,7 @@
-import {directionalAtlases} from './visual-profiles.js?v=0.9.3r2';
+import {directionalAtlases} from './visual-profiles.js?v=0.9.4';
 import * as THREE from './vendor/three.module.js';
 const atlases=new Map();
-const specialLayouts={...Object.fromEntries(directionalAtlases.map(name=>[name,[6,4]])),'winter-surfaces':[2,2],'sudomer-surfaces':[2,2],'sudomer-banks':[3,3],'sudomer-pike':[6,4],'sudomer-bow':[6,4],'sudomer-gun':[6,4],'sudomer-knight':[6,4]};
+const specialLayouts={'fortress':[3,2],...Object.fromEntries(directionalAtlases.map(name=>[name,[6,4]])),'winter-surfaces':[2,2],'sudomer-surfaces':[2,2],'sudomer-banks':[3,3],'sudomer-pike':[6,4],'sudomer-bow':[6,4],'sudomer-gun':[6,4],'sudomer-knight':[6,4]};
 export function atlasTexture(name){const t=atlases.get(name);if(!t)throw new Error('Missing atlas '+name);return t;}
 export async function loadIllustrations(load=null,progress=null){
  const loader=new THREE.TextureLoader();let loaded=0;const names=['medieval','pikeShot','rifles','modern','village','city','nature','props',...Object.keys(specialLayouts)];progress?.(0,names.length);await Promise.all(names.map(async name=>{

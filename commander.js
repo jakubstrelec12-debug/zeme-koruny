@@ -1,8 +1,10 @@
-import {present,coverBetween} from './tactics.js?v=0.9.3r2';
+import {present,coverBetween} from './tactics.js?v=0.9.4';
 const ranged=u=>u.ranged??['crossbow','bow','gun'].includes(u.type),distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function enemyPlan(u,c){
  const players=c.units.filter(v=>!v.enemy&&present(v)&&!v.evacuated),allies=c.units.filter(v=>v!==u&&v.enemy&&present(v)&&!v.routing);
  if(u.task==='raidGoal'&&u.goal&&Math.hypot(u.x-u.goal[0],u.z-u.goal[1])>5&&!players.some(v=>distance(v,u)<7))return{kind:'move',point:u.goal,reason:'Obchvat k ohroženému úseku'};
+ const fort=(c.works||[]).filter(w=>w.active&&w.hp>0),blocked=c.route&&u.goal&&!c.route(u.x,u.z,...u.goal).length;
+ if(fort.length&&(blocked||u.stuckFor>3)){const w=fort.filter(w=>!c.lineOfSight||c.lineOfSight(u,w)).sort((a,b)=>distance(u,a)-distance(u,b))[0];if(w&&(!players.some(p=>distance(p,u)<4)))return{kind:'breach',work:w,reason:'Nepřítel se snaží prolomit opevnění'};}
  const visible=players.filter(v=>distance(v,u)<(u.task==='guard'?23:30));
  if(!visible.length){if(u.task==='guard')return{kind:'hold',reason:'Střeží postavení'};return{kind:'move',point:u.goal,reason:u.task==='scout'?'Průzkum přístupu':'Postup k cíli'};}
  const scored=visible.map(t=>{let score=30-distance(u,t)+(100-t.morale)*.08;if(u.type==='knight'){if(ranged(t))score+=20;if(t.type==='pike'&&t.hold&&t.bracing!==false)score-=30;if(c.slow(t.x,t.z)<.7)score-=14;}if(ranged(u)&&t.type==='pike')score+=3;return{t,score}}).sort((a,b)=>b.score-a.score);const target=scored[0].t,d=distance(u,target),reach=c.stats[u.type].range;

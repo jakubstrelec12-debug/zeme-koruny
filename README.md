@@ -1,8 +1,27 @@
 # Země koruny — České země v bitvách
 
-Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.3.**
+Mobilní 3D strategie z českých dějin od husitských válek do roku 1945. **Verze 0.9.4.**
 
 [Spustit hru](https://jakubstrelec12-debug.github.io/zeme-koruny/)
+
+## Opevnění a vlastní základna (0.9.4)
+
+V menu vyber období prostřednictvím historické mise a spusť **Budování pevnosti**. Jde o výslovně fiktivní cvičné bojiště: 650 počátečních zásob, příjem 0,65/s a kapacita 1200. Příprava ani přestávka mezi útoky nemá časový limit; všech pět útoků spouští hráč tlačítkem ve Stavbách. Historické mise lze dál hrát původním způsobem a stavby jsou dostupné i v nich.
+
+Ve hře otevři **Stavby**. Vybraný oddíl automaticky dojde na okraj staveniště a staví. Hradbu vyznač dvěma klepnutími, ostatní stavbu jedním; náhled půdorysu a celkovou cenu vždy potvrdíš. Hradby jsou souvislé, bez skrytých mezer mezi úseky. Bránami mohou procházet vlastní oddíly, protivník je musí obejít nebo zničit. Natočení brány a budov lze změnit před umístěním.
+
+| Stavba | Zásoby | Čas | Odolnost | Funkce |
+| --- | ---: | ---: | ---: | --- |
+| Palisáda / polní val | 18 / 4 m | 6 s | 260 | Souvislé úseky, až 24 m na jeden plán |
+| Kamenná hradba / zpevněný val | 36 / 4 m | 12 s | 480 | Odolnější linie |
+| Brána | 55 | 15 s | 380 | Průchod pro vlastní armádu |
+| Strážní věž / bunkr v roce 1945 | 85 | 22 s | 330 | Automatická obranná palba |
+| Kasárna | 110 | 24 s | 450 | Oddíl za 65 zásob / 20 s, fronta 3, armáda do 10 oddílů |
+| Sklad | 75 | 18 s | 320 | +0,25 zásoby/s, ošetření a munice do 7 m; v historických misích +100 ke kapacitě |
+
+Limit je 40 nových staveb/úseků, z toho nejvýše dvě kasárna a dva sklady. Útok či nový rozkaz přeruší práci: rozestavěný zbytek zmizí a vrátí 60 % dosud nevyužitých zásob. Dokončené části zůstanou. Rozebráním dokončené stavby získáš 25 % ceny. Oprava rozkazem oddílu do 7 m stojí 25 zásob a 8 s. Kasárna a sklady nepracují, pokud je nepřítel blíže než 12 m. Po rozkazu k ústupu se výcvik zruší. Zničení kasáren ztratí jejich frontu. Obranné věže mají vlastní výdrž a po zničení přestanou střílet; nepřítel se pokouší prolomit zablokovanou cestu.
+
+Výhry z volného obléhání neodemykají ani nepřepisují historickou kampaň.
 
 ## Dvanáct hratelných misí
 
@@ -28,7 +47,7 @@ Každá mise začíná historickým úvodem. Kronika uvádí velitele, protivní
 - Klepnutí na vlastní oddíl nebo kartu dole: výběr.
 - Klepnutí na zem: přesun. Na nepřítele: útok.
 - Klepnutí na bránu v Mladé Vožici: útok na opevnění.
-- Tažení: posun kamery. Dva prsty nebo +/−: přiblížení a oddálení.
+- Dva prsty: posun a přiblížení mapy. Jedním prstem pouze se zapnutou ručkou; na počítači pravým tlačítkem. +/− mění přiblížení.
 - Držet pozici: obrana bez přesunu. Ústup: návrat k zálohám.
 - Zálohy: 80 zásob za oddíl; nejvýše sedm živých vlastních oddílů.
 - Ikona kroniky nahoře: historický úvod. Pauza zastaví průběh bitvy.

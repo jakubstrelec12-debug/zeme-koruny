@@ -1,9 +1,9 @@
-import {createEngineering} from './engineering.js?v=0.9.3r2';
-import {createBattleTerrain,createSudomerWater,addContactShadows,enhanceCityGround} from './battlefield-visuals.js?v=0.9.3r2';
-import {illustration,shadowProxy,billboardRotation,billboardUp} from './illustrated.js?v=0.9.3r2';
-import {surfaceMaterial} from './visuals.js?v=0.9.3r2';
+import {createEngineering} from './engineering.js?v=0.9.4';
+import {createBattleTerrain,createSudomerWater,addContactShadows,enhanceCityGround} from './battlefield-visuals.js?v=0.9.4';
+import {illustration,shadowProxy,billboardRotation,billboardUp} from './illustrated.js?v=0.9.4';
+import {surfaceMaterial} from './visuals.js?v=0.9.4';
 import * as THREE from './vendor/three.module.js';
-import {createNavigator} from './navigation.js?v=0.9.3r2';
+import {createNavigator} from './navigation.js?v=0.9.4';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function createWorld(scene,mission,mobile=false){
  let seed=1420+mission.id.length*197;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},rr=(a,b)=>a+rand()*(b-a);
@@ -170,13 +170,14 @@ float wave=sin(waterWorld.x*3.4+waterWorld.z*6.2+waterClock*.8)*sin(waterWorld.x
  const smokeTex=tex(64,(c,n)=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(207,210,194,.6)');g.addColorStop(1,'rgba(207,210,194,0)');c.fillStyle=g;c.fillRect(0,0,n,n)});
  const origin=mission.id==='sudomer'?[-16,4]:mission.id==='vitkov'?[-13,6]:[-21,-8];for(let i=0;i<12;i++){const material=own(new THREE.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:.2}));const o=new THREE.Sprite(material);root.add(o);smoke.push({o,t:i/12})}
  function update(dt,time,camera=null){pondVisual?.update(time);for(const gate of structures){if(gate.hp<=0){gate.fall=Math.min(1,gate.fall+dt*1.6);gate.group.rotation.z=gate.fall*1.48;gate.bar.visible=false}else{gate.bar.scale.x=gate.hp/gate.maxHP;if(camera)gate.bar.quaternion.copy(camera.quaternion);}}windUniform.value=time;flames.forEach((o,i)=>{o.scale.y=.9+Math.sin(time*11+i)*.17;o.material.opacity=.8+Math.sin(time*8)*.12;});for(const w of water){if(w.material.userData.shader)w.material.userData.shader.uniforms.waterClock.value=time;if(w.material.uniforms?.clock)w.material.uniforms.clock.value=time;else if(w.material.normalMap)w.material.normalMap.offset.set(time*.003,time*.0015);}for(const f of flags){const p=f.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(time*3+p.getX(i)*6+p.getY(i))*Math.max(0,p.getX(i)+.5)*.13);p.needsUpdate=true;f.geometry.computeVertexNormals()}for(const s of smoke){s.t=(s.t+dt*.04)%1;s.o.position.set(origin[0]+s.t*3,ground(...origin)+1+s.t*6,origin[1]+s.t);s.o.scale.setScalar(.5+s.t*4);s.o.material.opacity=(1-s.t)*.24}}
- function walkable(x,z){if(!traversable(x,z))return false;if(obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+.25))return false;for(const c of defenses){if(c.active===false)continue;const dx=x-c.x,dz=z-c.z,along=dx*Math.cos(c.angle)-dz*Math.sin(c.angle),across=dx*Math.sin(c.angle)+dz*Math.cos(c.angle);if(Math.abs(along)<c.length/2+.12&&Math.abs(across)<c.depth/2+.3)return false}return true}
+ function walkable(x,z,enemy=false){if(!traversable(x,z))return false;if(obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+.25))return false;for(const c of defenses){if(c.active===false||c.passAllies&&!enemy)continue;const dx=x-c.x,dz=z-c.z,along=dx*Math.cos(c.angle)-dz*Math.sin(c.angle),across=dx*Math.sin(c.angle)+dz*Math.cos(c.angle);if(Math.abs(along)<c.length/2+.12&&Math.abs(across)<c.depth/2+.3)return false}return true}
  function lineOfSight(a,b){const dx=b.x-a.x,dz=b.z-a.z;for(const o of obstacles){if(!o.occluder)continue;let lo=0,hi=1;for(const [v,d,min,max]of [[a.x,dx,o.x-o.w/2-.1,o.x+o.w/2+.1],[a.z,dz,o.z-o.d/2-.1,o.z+o.d/2+.1]]){if(Math.abs(d)<.0001){if(v<min||v>max){hi=-1;break}}else{const t1=(min-v)/d,t2=(max-v)/d;lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));}}if(lo<hi&&hi>.02&&lo<.98)return false;}return true;}
- let navigator=createNavigator(walkable);const route=(...args)=>navigator(...args);
- function damageStructure(id,amount){const s=structures.find(s=>s.id===id);if(!s||s.hp<=0)return false;s.hp=Math.max(0,s.hp-amount);if(s.hp===0){s.barrier.active=false;navigator=createNavigator(walkable);return true}return false}
+ let navigator=createNavigator(walkable),enemyNavigator=createNavigator((x,z)=>walkable(x,z,true));const route=(x,z,tx,tz,enemy=false)=>(enemy?enemyNavigator:navigator)(x,z,tx,tz);
+ function rebuildNavigation(){navigator=createNavigator(walkable);enemyNavigator=createNavigator((x,z)=>walkable(x,z,true));}
+ function damageStructure(id,amount){const s=structures.find(s=>s.id===id);if(!s||s.hp<=0)return false;s.hp=Math.max(0,s.hp-amount);if(s.hp===0){s.barrier.active=false;rebuildNavigation();return true}return false}
  function markStock(i){const f=stockFlags[i];if(f){f.material=own(f.material.clone());f.material.color.set('#9daa68');}}
 
- const engineering=createEngineering({root,ground,walkable,route,defenses,obstacles,rebuild(){navigator=createNavigator(walkable);}});
+ const engineering=createEngineering({root,ground,walkable,route,defenses,obstacles,rebuild:rebuildNavigation});
  function dispose(){engineering.reset();pondVisual?.dispose();scene.remove(root);root.traverse(o=>{if(o.isInstancedMesh)o.dispose()});for(const r of resources)r.dispose();}
  return {engineering,root,terrain,lineOfSight,ground,traversable,walkable,slow,route,obstacles,defenses,zones,water,structures,landmarks,damageStructure,markStock,update,dispose,smokeTex};
 }

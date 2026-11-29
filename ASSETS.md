@@ -38,3 +38,10 @@ Vestavěný OpenAI Image Generation vytvořil devět dalších atlasů (6 × 4 p
 - `winter-surfaces.webp`: zimní tráva se sněhem, udusaný sníh, tající hlína a ojíněná půda.
 
 Společné zadání postav: realistický předrenderovaný atlas 1536 × 1024, přesně šest sloupců a čtyři řady; skutečná průhlednost; tentýž člověk a výstroj; čtyři směry (čelní pravý, zadní pravý, zadní levý, čelní levý); klid, čtyři různé fáze kroku a útok; celé tělo a zbraň v každém poli; jednotné denní světlo zleva shora. Celá znění výrobních zadání jsou v `assets/illustrated/production-092.json`.
+
+
+## Stavby pevnosti — 0.9.4
+
+`assets/illustrated/fortress.webp` (1536×1024, 3×2, původní alfa zachována): nově vygenerovaná věž, palisádová brána, kamenná hradba, kasárna, sklad a bunkr. Vestavěné generování obrázků; referenční atlas village sloužil pouze jako vodítko stylu. Export WebP quality 90. Původní schválené atlasy zůstaly beze změny. Souvislé hradby používají prostorovou geometrii, dřevo a stávající místní CC0 povrchy, aby půdorys odpovídal průchodnosti.
+
+Prompt: “Create a NEW transparent game sprite atlas, 1536x1024, exactly 3 columns by 2 rows, each cell512x512. Input image is ONLY a style reference: realistic detailed historical RTS structures with crisp timber/stone textures, fixed elevated isometric camera, soft daylight upper left, muted earthy colors. TOP LEFT tall timber watchtower with roof and raised lookout platform; TOP CENTER palisade gateway with strong wooden posts and double doors; TOP RIGHT straight segment of tall stone crenellated defensive wall. BOTTOM LEFT long modest medieval timber military barracks with shingle roof; BOTTOM CENTER timber supply warehouse with crates and barrels; BOTTOM RIGHT squat WWII concrete and sandbag machine gun bunker. Each structure wholly inside its cell with transparent margins, centered base at about88% cell height. True alpha transparent background, no scene, landscape, people, grid, labels or text.”

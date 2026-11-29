@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import {wallPlan,footprint,inside,buildingRules,buildingName} from '../fortifications.js';
+import {fortressMission,createFortressOperation} from '../fortress-mode.js';
+import {missions} from '../campaign.js';
+import {eraStats} from '../eras.js';
+for(const [a,b]of [[{x:0,z:0},{x:24,z:0}],[{x:0,z:0},{x:-24,z:0}],[{x:0,z:0},{x:0,z:24}],[{x:0,z:0},{x:0,z:-24}]]){const p=wallPlan(a,b);assert.equal(p.length,6);assert.equal(p.reduce((n,p)=>n+buildingRules[p.type].cost,0),108);for(let f=.1;f<.99;f+=.01)assert(p.some(p=>inside(b.x*f,b.z*f,footprint(p),.001)),'No gap in the planned wall');}
+assert.equal(wallPlan({x:0,z:0},{x:100,z:0}).length,6);assert.deepEqual(wallPlan({x:NaN,z:0},{x:3,z:0}),[]);assert.equal(footprint({type:'gate',x:0,z:0}).passAllies,true);assert.equal(buildingName('tower','modern'),'Kulometný bunkr');
+for(const source of missions){const m=fortressMission(source),op=createFortressOperation(m.era);assert.equal(m.kind,'fortress');assert.equal(m.supply,650);assert.equal(m.capture,null);assert.equal(op.tick(0,{}).phase.id,'prepare');assert.equal(op.tick(10000,{enemies:0}),null,'No automatic attack during preparation');for(let wave=1;wave<=5;wave++){assert(op.launch());const e=op.tick(wave*100,{enemies:0});assert.equal(e.phase.id,'siege-'+wave);assert.equal(e.phase.groups[0].types.length,2+wave);if(m.era)assert(e.phase.groups[0].types.every(t=>eraStats[m.era][t]),'Every era has a supported enemy roster');assert.equal(op.tick(wave*100+9,{enemies:1}),null);if(wave<5){assert.equal(op.tick(wave*100+10,{enemies:0}).phase.id,'rest-'+wave);assert.equal(op.tick(wave*100+999,{enemies:0}),null);}}assert(op.final);}
+console.log('PASS continuous four-direction wall planning, capped costs, gate allegiance, indefinite preparation, manual five-wave siege and valid era rosters');
